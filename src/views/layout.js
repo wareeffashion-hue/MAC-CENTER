@@ -25,6 +25,7 @@ export const CART = (cls = '') => `<svg class="cart-mark ${cls}" viewBox="${mark
 
 export const NAV = [
   ['/#departments', 'الأقسام'],
+  ['/#services', 'خدماتنا'],
   ['/offers', 'العروض'],
   ['/plus', 'MAC+‎'],
   ['/occasion', 'عندك مناسبة؟'],
