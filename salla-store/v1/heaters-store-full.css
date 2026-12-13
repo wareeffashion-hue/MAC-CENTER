@@ -1,0 +1,55 @@
+/* دفء له شكل: أزرار السلة من البرد إلى الدفء */
+:root{--mc-ice:#BFE3F2;--mc-frost:#7FB8D4;--mc-honey:#E8B86A;--mc-ember:#C8662E;--mc-coal:#161412}
+@keyframes mcThaw{0%{background-position:0% 50%}100%{background-position:100% 50%}}
+@keyframes mcGlow{0%,100%{box-shadow:0 0 0 1px rgba(191,227,242,.35),0 6px 18px -8px rgba(127,184,212,.55)}50%{box-shadow:0 0 0 1px rgba(232,184,106,.55),0 8px 24px -8px rgba(200,102,46,.65)}}
+salla-add-product-button .s-button-element,salla-add-product-button button,.s-button-primary,.btn--primary,[class*="add-to-cart"] button,button[class*="add-to-cart"],button[class*="addToCart"],#checkout-btn,.s-cart-summary-wrapper ~ * .s-button-primary,salla-cart-item-offers .s-button-primary{
+ background-image:linear-gradient(110deg,var(--mc-ice) 0%,var(--mc-frost) 22%,var(--mc-honey) 58%,var(--mc-ember) 100%)!important;
+ background-size:220% 100%!important;background-position:0% 50%!important;background-color:var(--mc-frost)!important;
+ color:var(--mc-coal)!important;border:0!important;
+ transition:background-position .9s cubic-bezier(.22,1,.36,1),transform .2s ease!important;
+ animation:mcGlow 4s ease-in-out infinite;
+}
+salla-add-product-button .s-button-element:hover,salla-add-product-button button:hover,.s-button-primary:hover,.btn--primary:hover,[class*="add-to-cart"] button:hover,button[class*="add-to-cart"]:hover,button[class*="addToCart"]:hover,#checkout-btn:hover{
+ background-position:100% 50%!important;transform:translateY(-1px);
+}
+salla-add-product-button .s-button-element:active,salla-add-product-button button:active,salla-add-product-button button:focus,.s-button-primary:active{background-position:100% 50%!important}
+/* أيقونة السلة في الهيدر: حلقة صقيع حولها نقطة جمر */
+salla-cart-summary .s-cart-summary-wrapper,.header-cart,[class*="cart-summary"] a{position:relative}
+salla-cart-summary .s-cart-summary-count,[class*="cart-summary"] [class*="count"]{
+ background:radial-gradient(circle at 35% 35%,#FFD9A0,var(--mc-honey) 45%,var(--mc-ember))!important;color:var(--mc-coal)!important;
+ box-shadow:0 0 0 2px var(--mc-coal),0 0 0 3px var(--mc-ice),0 0 10px 2px rgba(232,184,106,.6)!important;
+}
+salla-cart-summary .s-cart-summary-icon,salla-cart-summary i{color:var(--mc-ice)!important;transition:color .6s}
+salla-cart-summary:hover .s-cart-summary-icon,salla-cart-summary:hover i{color:var(--mc-honey)!important}
+/* أزرار السلة الدائرية في بطاقة المنتج */
+.s-product-card-entry salla-add-product-button button,.s-product-card-content-footer button{border-radius:999px!important}
+@media (prefers-reduced-motion:reduce){salla-add-product-button button,.s-button-primary,#checkout-btn{animation:none!important;transition:none!important}}
+/* العربة باردة.. وعند الإضافة تطلع شعلة */
+@keyframes mcFlameUp{0%{opacity:0;transform:translate(-50%,6px) scale(.3)}25%{opacity:1;transform:translate(-50%,-14px) scale(1.15)}60%{opacity:1;transform:translate(-50%,-20px) scale(1)}100%{opacity:0;transform:translate(-50%,-34px) scale(.6)}}
+@keyframes mcFlicker{0%,100%{transform:translate(-50%,-2px) scale(1) rotate(-3deg)}50%{transform:translate(-50%,-5px) scale(1.08,1.15) rotate(3deg)}}
+salla-add-product-button,salla-cart-summary{position:relative;overflow:visible!important}
+salla-add-product-button::after,salla-cart-summary::after{
+ content:"";position:absolute;left:50%;top:-6px;width:26px;height:34px;pointer-events:none;opacity:0;z-index:5;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 26 34'%3E%3Cdefs%3E%3ClinearGradient id='f' x1='0' y1='1' x2='0' y2='0'%3E%3Cstop offset='0' stop-color='%23C8662E'/%3E%3Cstop offset='.55' stop-color='%23E8B86A'/%3E%3Cstop offset='1' stop-color='%23FFE7B8'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M13 1C15 9 23 12 23 22a10 10 0 0 1-20 0c0-6 4-8 5-13 2 3 2 6 4 7 1-5 0-10 1-15z' fill='url(%23f)'/%3E%3Cpath d='M13 17c1 3 4 4 4 8a4 4 0 0 1-8 0c0-2 1-3 2-5 1 1 1 2 2 2 0-2-1-3 0-5z' fill='%23FFF3D6'/%3E%3C/svg%3E") center/contain no-repeat;
+ filter:drop-shadow(0 0 6px rgba(232,184,106,.9));
+}
+salla-add-product-button:has(button:active)::after,salla-add-product-button:has(button:focus)::after{animation:mcFlameUp 1.3s ease-out forwards}
+/* السلة في الهيدر: باردة (صقيع) وهي فاضية، تدفى وتشتعل لما تضيف */
+salla-cart-summary .s-cart-summary-icon,salla-cart-summary i,salla-cart-summary svg{color:var(--mc-ice)!important;fill:currentColor;filter:drop-shadow(0 0 4px rgba(191,227,242,.55));transition:color .8s,filter .8s}
+body:has(salla-add-product-button button:focus) salla-cart-summary::after{top:-18px;animation:mcFlameUp 1.6s .25s ease-out forwards}
+body:has(salla-add-product-button button:focus) salla-cart-summary .s-cart-summary-icon,body:has(salla-add-product-button button:focus) salla-cart-summary i,
+salla-cart-summary:has(.s-cart-summary-count:not(:empty)) .s-cart-summary-icon,salla-cart-summary:has(.s-cart-summary-count:not(:empty)) i{color:var(--mc-honey)!important;filter:drop-shadow(0 0 6px rgba(232,184,106,.8))}
+salla-cart-summary:has(.s-cart-summary-count:not(:empty))::after{top:-14px;width:14px;height:18px;opacity:.95;animation:mcFlicker 1.4s ease-in-out infinite}
+salla-cart-summary .s-cart-summary-count:empty{display:none}
+@media (prefers-reduced-motion:reduce){salla-add-product-button::after,salla-cart-summary::after{animation:none!important}}
+/* يُضاف تحت CSS الموجود (heaters-cart.css): عناصر الجافاسكربت */
+.mc-flight{position:fixed;z-index:99999;width:34px;height:44px;pointer-events:none;filter:drop-shadow(0 0 10px rgba(232,184,106,.95))}
+.mc-spark{position:fixed;z-index:99998;width:5px;height:5px;border-radius:50%;pointer-events:none;background:#FFD9A0;box-shadow:0 0 6px 2px rgba(232,184,106,.8);animation:mcSpark .9s ease-out forwards}
+@keyframes mcSpark{0%{transform:translate(-50%,-50%) scale(1);opacity:1}100%{transform:translate(calc(-50% + var(--dx)),calc(-50% + var(--dy))) scale(.2);opacity:0}}
+.mc-thaw{background-position:100% 50%!important}
+/* السلة الدافية: بعد أول إضافة */
+html.mc-cart-warm salla-cart-summary .s-cart-summary-icon,html.mc-cart-warm salla-cart-summary i,html.mc-cart-warm salla-cart-summary svg{color:#E8B86A!important;filter:drop-shadow(0 0 6px rgba(232,184,106,.8))}
+html.mc-cart-warm salla-cart-summary::after{top:-14px;width:14px;height:18px;opacity:.95;animation:mcFlicker 1.4s ease-in-out infinite}
+salla-cart-summary.mc-ignite{animation:mcIgnite .7s ease-out}
+@keyframes mcIgnite{0%{transform:scale(1)}35%{transform:scale(1.25)}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.mc-spark,.mc-flight{display:none}}
