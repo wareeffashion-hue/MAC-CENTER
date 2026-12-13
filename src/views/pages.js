@@ -2,6 +2,7 @@ import { esc } from '../http.js';
 import { config } from '../config.js';
 import { layout, CART, AR_NUM } from './layout.js';
 import { arch, engine } from './art.js';
+import { experienceSection, deliverySection } from './experience.js';
 import { weekTable, openingHoursSpec } from '../lib/hours.js';
 import { formatDate, isoToRiyadhLocal } from '../lib/time.js';
 import { SERVICE_LABELS, CONSENT_TEXT, waLink, inquiryText } from '../modules/catalog.js';
@@ -162,31 +163,18 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   </div>
 </section>`;
 
-  const services = [
-    ['التوصيل', 'اختياراتك تصلك إلى جميع مناطق المملكة. توضّح خدمة العملاء الرسوم والمدة عند الطلب.'],
-    ['الطلب عبر واتساب', 'تواصل مع واتساب الفرع مباشرة برسالة جاهزة تذكر الفرع والقسم أو العرض.'],
-    ['خيارات الدفع', 'تابي وتمارا في الفروع المعتمدة، وفق شروط الأهلية الحالية لدى مقدم الخدمة.'],
-    ['رأيك يهمنا', 'أرسل ملاحظة أو شكوى واحصل على رقم متابعة، ويتواصل معك موظف الفرع المختص.'],
-  ];
-  const servicesHtml = `
-<section class="services-s" id="services" aria-labelledby="services-title">
-  ${head(4, '<span id="services-title">خدمة العملاء</span>')}
-  <div class="svc">
-    ${services.map(([t, d], i) => `<div class="svc-i reveal" style="--i:${i}"><span class="svc-n">${AR_NUM(i + 1)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
-  </div>
-  <div class="svc-cta">${linkArrow('/feedback', 'أرسل ملاحظة')}</div>
-</section>`;
+  const servicesHtml = experienceSection(branches) + deliverySection();
 
   const reviewsHtml = reviews.length ? `
 <section class="reviews-s" aria-labelledby="rev-title">
-  ${head(5, '<span id="rev-title">من تجارب عملائنا</span>', 'تجارب مختارة من Google بنصها الأصلي.')}
+  ${head(4, '<span id="rev-title">من تجارب عملائنا</span>', 'تجارب مختارة من Google بنصها الأصلي.')}
   <div class="rev-row">${reviews.slice(0, 3).map((r) => `<figure class="rev reveal"><blockquote>«${esc(r.text)}»</blockquote>
     <figcaption>${esc(r.author || 'عميل')} · ${esc(r.branch)} · ${'★'.repeat(r.rating)} · ${esc(formatDate(r.review_time))} · Google</figcaption></figure>`).join('')}</div>
 </section>` : '';
 
   const faqHtml = `
 <section class="faq-s" id="faq" aria-labelledby="faq-title">
-  ${head(reviews.length ? 6 : 5, '<span id="faq-title">أسئلة متكررة</span>')}
+  ${head(reviews.length ? 5 : 4, '<span id="faq-title">أسئلة متكررة</span>')}
   <div class="faq-list">${faqs.map((f) => `<details class="qa"><summary><span>${esc(f.question)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${esc(f.answer)}</p></div></details>`).join('')}</div>
 </section>`;
 
@@ -201,8 +189,8 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   return layout({
     path: '/', site, branches, jsonLd, intro: { autoplay: intro, sections },
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
-    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + offersHtml + rail('wheelie')
-      + branchesHtml + rail('spin') + servicesHtml + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
+    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + servicesHtml + offersHtml + rail('wheelie')
+      + branchesHtml + rail('spin') + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
     bodyClass: 'home',
   });
 }
