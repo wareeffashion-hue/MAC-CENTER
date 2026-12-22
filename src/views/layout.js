@@ -85,7 +85,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${bodyClass.includes('home') ? `<script src="/js/ride.js?v=${ASSET_V.ride}" defer></script>` : ''}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body class="${bodyClass}${dark ? ' on-dark' : ''}${intro?.autoplay ? ' has-intro' : ''}">
+<body class="${bodyClass}${dark || /class="p-head/.test(body) ? ' on-dark' : ''}${intro?.autoplay ? ' has-intro' : ''}">
 ${intro ? introMarkup(intro) : ''}
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="hdr" data-hdr>

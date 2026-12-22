@@ -713,4 +713,32 @@
     else { const o = new IntersectionObserver(([en]) => { if (en.isIntersecting) { dm.classList.add('in'); o.disconnect(); } }, { threshold: 0.3 }); o.observe(dm); }
   }
 
+  // ——— إمالة نوافذ الأقسام مع لمعة تتبع المؤشر ———
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    $$('.dept-win').forEach((w) => {
+      w.addEventListener('pointermove', (e) => {
+        const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        w.classList.add('tilting');
+        w.style.setProperty('--tx', `${(x - 0.5) * 16}deg`); w.style.setProperty('--ty', `${(0.5 - y) * 12}deg`);
+        w.style.setProperty('--gx', `${x * 100}%`); w.style.setProperty('--gy', `${y * 100}%`);
+      });
+      w.addEventListener('pointerleave', () => { w.classList.remove('tilting'); w.style.setProperty('--tx', '0deg'); w.style.setProperty('--ty', '0deg'); });
+    });
+  }
+
+  // ——— «ساعة الفرع»: ما بقي حتى الإغلاق أو الافتتاح ———
+  $$('[data-live-ring]').forEach((ring) => {
+    const at = Date.parse(ring.dataset.at), open = ring.dataset.open === '1', out = $('[data-lr-left]', ring);
+    const span = 12 * 3600_000; // الحلقة الكاملة = ١٢ ساعة
+    const fmt = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60), mm = m % 60; const n = (v) => String(v).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]); return h ? `${n(h)}س ${n(mm)}د` : `${n(mm)} د`; };
+    const tick = () => {
+      const left = at - Date.now();
+      if (left <= 0) { out.textContent = open ? 'أغلق' : 'فتح'; ring.style.setProperty('--off', open ? 1 : 0); return; }
+      out.textContent = fmt(left);
+      const f = Math.min(1, left / span);
+      ring.style.setProperty('--off', String(open ? 1 - f : f));
+    };
+    tick(); setInterval(tick, 30_000);
+  });
+
 })();

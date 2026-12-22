@@ -1029,3 +1029,76 @@ html.js .xp-st.on .xp-card { opacity: 1; transform: none; border-color: rgba(255
 .hero3d .ei-art path { stroke: var(--y); }
 .hero3d .ei-t { color: var(--ivory); }
 .hero3d .engine-hint { display: none; }
+
+/* ———————————————— الصفحات الداخلية: غلاف أخضر سينمائي ———————————————— */
+.p-head { background: radial-gradient(60% 80% at 15% 100%, rgba(14, 122, 83, .75), transparent 70%), radial-gradient(40% 50% at 100% 0%, rgba(255, 186, 29, .10), transparent 70%), linear-gradient(170deg, #063A28, #031F15); color: var(--ivory); border-bottom: 0; overflow: clip; }
+.p-head::before { display: none; }
+.ph-mark { position: absolute; z-index: -1; left: -6%; bottom: -22%; width: min(68vw, 900px); height: auto; fill: var(--ivory); opacity: .05; pointer-events: none; }
+.p-head::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .35; mix-blend-mode: overlay;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E"); }
+.p-head h1 { color: var(--ivory); }
+.p-head .crumbs, .p-head .crumbs a { color: rgba(247, 244, 236, .6); }
+.p-head .p-lead { color: rgba(247, 244, 236, .78); }
+.p-head-meta { border-top-color: var(--hair-d); color: var(--ivory); }
+.p-head-meta .gold { color: var(--y); }
+.p-head .link-arrow { color: var(--ivory); }
+.p-head .btn { background: var(--y); color: var(--g); }
+.p-head .btn::before { background: var(--y3); }
+.p-head .st-muted { color: rgba(247, 244, 236, .6); }
+/* خطوط سرعة تعبر الغلاف */
+.p-head-copy { position: relative; }
+.p-head-win { filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .45)); }
+@media (prefers-reduced-motion: no-preference) {
+  .p-head-win { animation: ph-float 7s ease-in-out infinite alternate; }
+}
+@keyframes ph-float { from { transform: translateY(-8px) rotate(-1deg); } to { transform: translateY(10px) rotate(1deg); } }
+
+/* «ساعة الفرع» */
+.live-ring { position: relative; width: 132px; height: 132px; margin: 26px 0 0; }
+.live-ring svg { width: 100%; height: 100%; transform: rotate(-90deg) scaleY(-1); overflow: visible; }
+.lr-bg { fill: rgba(247, 244, 236, .04); stroke: var(--hair-d); stroke-width: 2; }
+.lr-fg { fill: none; stroke: var(--y); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 1; stroke-dashoffset: var(--off, 1); transition: stroke-dashoffset 1.6s var(--out); filter: drop-shadow(0 0 8px rgba(255, 186, 29, .5)); }
+.live-ring.is-closed .lr-fg { stroke: var(--ivory); opacity: .6; }
+.live-ring line { stroke: rgba(247, 244, 236, .35); stroke-width: 1.5; }
+.lr-t { position: absolute; inset: 0; display: grid; place-content: center; text-align: center; line-height: 1.25; }
+.lr-t small { font-size: 11px; color: rgba(247, 244, 236, .6); }
+.lr-t b { font-size: 22px; color: var(--y); }
+.live-ring.is-closed .lr-t b { color: var(--ivory); }
+
+/* ———————————————— العروض: بطاقات سعر معلّقة ———————————————— */
+.offer-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr)); gap: 46px 28px; border-top: 0; padding-top: 36px; }
+.offer-row { position: relative; display: grid; grid-template-columns: 1fr; grid-template-rows: auto; gap: 14px; padding: 46px 26px 24px; border: 0; border-radius: 14px 14px 10px 10px; color: var(--g);
+  background: linear-gradient(160deg, #FFD15C, var(--y) 45%, #F3A100); box-shadow: 0 30px 50px -28px rgba(120, 80, 0, .55), inset 0 1px 0 rgba(255, 255, 255, .6);
+  transform-origin: 50% -28px; transition: transform .9s cubic-bezier(.3, 1.6, .5, 1), box-shadow .5s; clip-path: polygon(0 18px, 18px 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 0 100%); }
+.offer-row::before { content: ""; position: absolute; top: 14px; left: 50%; width: 16px; height: 16px; margin-left: -8px; border-radius: 50%; background: var(--ivory); box-shadow: inset 0 2px 3px rgba(0, 0, 0, .25); }
+.offer-row::after { content: ""; position: absolute; inset: 8px; border: 1px dashed rgba(8, 72, 50, .35); border-radius: 8px; pointer-events: none; }
+.offer-row:hover { padding-inline: 26px; background: linear-gradient(160deg, #FFD15C, var(--y) 45%, #F3A100); transform: rotate(-3.5deg); box-shadow: 0 40px 60px -26px rgba(120, 80, 0, .6); }
+.offer-row:nth-child(even):hover { transform: rotate(3.5deg); }
+.o-n { position: absolute; top: 12px; right: 18px; color: var(--g); opacity: .6; }
+.o-win { width: 74px; }
+.o-body b { color: var(--g); }
+.o-body span { color: rgba(8, 72, 50, .78); }
+.o-meta { justify-items: start; text-align: start; color: rgba(8, 72, 50, .7); border-top: 1px solid rgba(8, 72, 50, .2); padding-top: 12px; }
+.o-meta em { font-size: clamp(30px, 3vw, 44px); line-height: 1; color: var(--g); }
+
+/* ———————————————— الأقسام: شريط أسماء متحرك وإمالة البطاقات ———————————————— */
+.dept-ribbon { flex: none; overflow: hidden; margin: 0 0 clamp(26px, 4vh, 44px); padding: 12px 0; border-block: 1px solid var(--hair); direction: ltr; }
+.dept-ribbon-in { display: flex; width: max-content; gap: 26px; align-items: center; transform: translate3d(var(--rx, 0), 0, 0); will-change: transform; }
+.dept-ribbon span { direction: rtl; font-size: clamp(22px, 2.6vw, 40px); font-weight: 300; color: var(--g); white-space: nowrap; }
+.dept-ribbon i { display: block; width: 46px; }
+.dept-ribbon .cart-mark { width: 100%; height: auto; fill: var(--y2); }
+@media (prefers-reduced-motion: no-preference) {
+  .dept-ribbon-in { animation: rb-run 38s linear infinite; }
+}
+@keyframes rb-run { to { translate: -50% 0; } }
+.dept-win { perspective: 900px; }
+.dept-win .arch { transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg)); transform-style: preserve-3d; transition: transform .6s var(--out); }
+.dept-win.tilting .arch { transition: transform .12s linear; }
+.dept-win { position: relative; }
+.dept-win::after { content: ""; position: absolute; inset: 0; z-index: 3; pointer-events: none; opacity: 0; transition: opacity .4s; transform: rotateX(var(--ty, 0deg)) rotateY(var(--tx, 0deg));
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 30%), rgba(255, 255, 255, .38), transparent 45%); mix-blend-mode: soft-light; }
+.dept-win.tilting::after { opacity: 1; }
+@media (max-width: 900px) {
+  .live-ring { width: 110px; height: 110px; }
+  .offer-row:hover { transform: none; }
+}

@@ -122,6 +122,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
       ${head(1, '<span id="dept-title">الأقسام</span>', 'ست وجهات تحت سقف واحد. اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.')}
       <div class="depts-progress" aria-hidden="true"><i data-hprogress></i></div>
     </div>
+    <div class="dept-ribbon" data-ribbon aria-hidden="true"><div class="dept-ribbon-in">${Array.from({ length: 2 }, () => sections.map((s) => `<span>${esc(s.name)}</span><i>${CART('rb-cart')}</i>`).join('')).join('')}</div></div>
     <div class="depts-track" data-htrack>
       ${sections.map((s, i) => {
         const av = branches.filter((b) => s.branchIds.includes(b.id));
@@ -270,6 +271,7 @@ function branchLd(b) {
 // غلاف الصفحات الداخلية: مساحة خضراء بعنوان كبير ونافذة العربة
 export function pageHead({ crumbs = [], title, lead = '', aside = '', kind, item }) {
   return `<section class="p-head">
+    ${CART('ph-mark')}
     <div class="p-head-copy">
       <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a>${crumbs.map(([h, t]) => `<span>/</span><a href="${h}">${t}</a>`).join('')}</nav>
       <h1 class="reveal-lines">${title}</h1>
@@ -282,6 +284,18 @@ export function pageHead({ crumbs = [], title, lead = '', aside = '', kind, item
 
 // ———————————————————— صفحة الفرع ————————————————————
 
+// «ساعة الفرع»: حلقة ذهبية تنقص مع ما بقي من دوام اليوم، أو تعد حتى الافتتاح
+function liveRing(b) {
+  const s = b.status || {};
+  if (!s.known) return '';
+  const at = s.open ? s.closesAt : s.opensAt;
+  if (!at) return '';
+  return `<div class="live-ring ${s.open ? 'is-open' : 'is-closed'}" data-live-ring data-at="${esc(at)}" data-open="${s.open ? 1 : 0}" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle class="lr-bg" cx="60" cy="60" r="52"/><circle class="lr-fg" cx="60" cy="60" r="52" pathLength="1"/>${Array.from({ length: 12 }, (_, i) => `<line x1="60" y1="4" x2="60" y2="${i % 3 ? 9 : 13}" transform="rotate(${i * 30} 60 60)"/>`).join('')}</svg>
+    <span class="lr-t"><small>${s.open ? 'باقي على الإغلاق' : 'يفتح بعد'}</small><b data-lr-left>—</b></span>
+  </div>`;
+}
+
 export function branchPage({ site, branch: b, branches, sections, offers }) {
   const secs = sections.filter((s) => b.sectionIds.includes(s.id));
   const wk = weekTable(b);
@@ -289,7 +303,7 @@ export function branchPage({ site, branch: b, branches, sections, offers }) {
   const mapQuery = b.lat != null ? `${b.lat},${b.lng}` : `${b.name} المدينة المنورة`;
   const body = `
 ${pageHead({ crumbs: [['/#branches', 'الفروع']], title: esc(b.name), lead: esc(b.tagline), kind: 'mall', item: b,
-    aside: `<div class="p-head-meta">${status(b)}<a class="ul" href="tel:${esc(b.phone)}" dir="ltr" data-track="call_click" data-branch="${b.id}">${esc(b.phone)}</a></div><div class="p-head-acts">${waBtn(b, {}, 'واتساب الفرع')}${b.maps_url ? linkArrow(esc(b.maps_url), 'الاتجاهات', `target="_blank" rel="noopener" data-track="directions_click" data-branch="${b.id}"`) : ''}</div>` })}
+    aside: `${liveRing(b)}<div class="p-head-meta">${status(b)}<a class="ul" href="tel:${esc(b.phone)}" dir="ltr" data-track="call_click" data-branch="${b.id}">${esc(b.phone)}</a></div><div class="p-head-acts">${waBtn(b, {}, 'واتساب الفرع')}${b.maps_url ? linkArrow(esc(b.maps_url), 'الاتجاهات', `target="_blank" rel="noopener" data-track="directions_click" data-branch="${b.id}"`) : ''}</div>` })}
 <section class="sheetwrap">
   <div class="cols">
     <div class="col">
