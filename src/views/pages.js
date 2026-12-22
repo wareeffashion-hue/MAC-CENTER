@@ -1,7 +1,8 @@
 import { esc } from '../http.js';
 import { config } from '../config.js';
-import { layout, CART, AR_NUM } from './layout.js';
-import { arch, engine } from './art.js';
+import { layout, CART, AR_NUM, ASSET_V } from './layout.js';
+import { arch, engine, LINES } from './art.js';
+import { experienceSection, deliverySection } from './experience.js';
 import { weekTable, openingHoursSpec } from '../lib/hours.js';
 import { formatDate, isoToRiyadhLocal } from '../lib/time.js';
 import { SERVICE_LABELS, CONSENT_TEXT, waLink, inquiryText } from '../modules/catalog.js';
@@ -63,30 +64,51 @@ function occasionHero() {
 </section>`;
 }
 
+const toAr = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const rail = (stunt) => `<div class="ride-rail" data-ride="${stunt}" aria-hidden="true"></div>`;
 
 export function homePage({ site, branches, sections, offers, faqs, reviews, intro, occasionPreview }) {
-  const title = (site.heroTitle || 'اختيارات العائلة في وجهة واحدة').split(' ');
+  const title = (site.heroTitle || 'كل مشاويرك في عربة وحدة').split(' ');
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
+  // «عربة الذهب»: عربة الشعار مجسمة فوق قبة خضراء مضلعة، والأقسام تدور حولها. دون WebGL يبقى محرك العربة الخطي
+  const orbit = sections.slice(0, 6).map((s) => `<button type="button" class="h3-item" data-h3-item data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}">
+      <svg viewBox="0 0 200 200" aria-hidden="true">${(LINES[s.art] || LINES.mall).map((d) => `<path d="${d}"/>`).join('')}</svg>
+      <span>${esc(s.name.length > 16 ? s.name.split(' ')[0] : s.name)}</span></button>`).join('');
   const hero = `
-<section class="hero" id="main-hero" aria-labelledby="hero-title" data-hero>
+<section class="hero hero3d" id="main-hero" aria-labelledby="hero-title" data-hero data-hero3d>
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="h3-canvas" data-h3-canvas aria-hidden="true"></canvas>
+  <div class="h3-glow" aria-hidden="true"></div>
+  <div class="h3-items">${orbit}</div>
+  <div class="h3-meta h3-meta-top" aria-hidden="true">
+    <span><small>من</small>المدينة المنورة</span>
+    <span><small>تحت سقف واحد</small>${toAr(sections.length)} أقسام · ${toAr(branches.length)} فروع</span>
+    <span><small>التوصيل</small>لكل المملكة · ٤٨–٧٢ ساعة</span>
+  </div>
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title">
         <span class="ln"><span>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
-        <span class="ln light"><span>${esc(title.slice(cut + 1).join(' '))}</span></span>
+        <span class="ln light"><span class="h3-sel">${esc(title.slice(cut + 1).join(' '))}<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></span>
       </h1>
       <p class="hero-lead">${esc(site.heroText || '')}</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
-        ${linkArrow('#branches', 'اكتشف الفروع')}
+        <a class="btn btn-gold" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
+        ${linkArrow('#services', 'وش نقدر نسوي لك؟')}
       </div>
     </div>
     ${engine(sections)}
   </div>
+  <div class="h3-meta h3-meta-bottom" aria-hidden="true">
+    <span>حرّك الماوس.. واضغط العربة</span>
+    <button type="button" class="h3-boost" data-h3-boost tabindex="-1">انطلق</button>
+    <span>ستايل حياة</span>
+  </div>
+  <svg class="curve curve-b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0V10H0Z"/></svg>
   <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
+  <script type="module" src="/js/hero3d.js?v=${ASSET_V.hero3d}"></script>
 </section>`;
 
   const about = `
@@ -100,9 +122,10 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 <section class="depts" id="departments" aria-labelledby="dept-title" data-hscroll>
   <div class="depts-sticky">
     <div class="depts-head">
-      ${head(1, '<span id="dept-title">الأقسام</span>', 'ست وجهات تحت سقف واحد. اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.')}
+      ${head(1, '<span id="dept-title">الأقسام</span>', 'ستة أقسام، ومشوار واحد. اختر قسمك وكلّم الفرع على طول.')}
       <div class="depts-progress" aria-hidden="true"><i data-hprogress></i></div>
     </div>
+    <div class="dept-ribbon" data-ribbon aria-hidden="true"><div class="dept-ribbon-in">${Array.from({ length: 2 }, () => sections.map((s) => `<span>${esc(s.name)}</span><i>${CART('rb-cart')}</i>`).join('')).join('')}</div></div>
     <div class="depts-track" data-htrack>
       ${sections.map((s, i) => {
         const av = branches.filter((b) => s.branchIds.includes(b.id));
@@ -126,15 +149,15 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   ${head(2, '<span id="offers-title">العروض</span>')}
   ${offers.length ? `<div class="offer-list">${offers.slice(0, 4).map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>${offers.length > 4 ? linkArrow('/offers', 'كل العروض') : ''}` : `
   <div class="offers-empty">
-    <p class="big-quote reveal-lines">العروض الجديدة تصل أولًا <span>لمن اختارها.</span></p>
-    <p>اختر الفروع والأقسام التي تهمك، ويصلك العرض على واتساب فور إطلاقه. يمكنك الإيقاف في أي وقت.</p>
-    <a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
+    <p class="big-quote reveal-lines">أول من يدري بالعرض؟ <span>أنت.</span></p>
+    <p>اختر فروعك وأقسامك، ويوصلك العرض على واتساب أول ما ينزل. وتقدر توقفه متى ما بغيت.</p>
+    <a class="btn" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
   </div>`}
 </section>`;
 
   const branchesHtml = `
 <section class="branches-s" id="branches" aria-labelledby="branches-title" data-branch-list>
-  ${head(3, '<span id="branches-title">الفروع</span>', 'اختر الفرع لتعرف موقعه ودوامه وأقسامه، وتواصل مع خدمة العملاء مباشرة.')}
+  ${head(3, '<span id="branches-title">الفروع</span>', 'الموقع، الدوام، والواتساب.. كل فرع وتفاصيله هنا.')}
   <div class="b-list">
     ${branches.map((b, i) => {
       const wk = weekTable(b);
@@ -162,31 +185,18 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   </div>
 </section>`;
 
-  const services = [
-    ['التوصيل', 'اختياراتك تصلك إلى جميع مناطق المملكة. توضّح خدمة العملاء الرسوم والمدة عند الطلب.'],
-    ['الطلب عبر واتساب', 'تواصل مع واتساب الفرع مباشرة برسالة جاهزة تذكر الفرع والقسم أو العرض.'],
-    ['خيارات الدفع', 'تابي وتمارا في الفروع المعتمدة، وفق شروط الأهلية الحالية لدى مقدم الخدمة.'],
-    ['رأيك يهمنا', 'أرسل ملاحظة أو شكوى واحصل على رقم متابعة، ويتواصل معك موظف الفرع المختص.'],
-  ];
-  const servicesHtml = `
-<section class="services-s" id="services" aria-labelledby="services-title">
-  ${head(4, '<span id="services-title">خدمة العملاء</span>')}
-  <div class="svc">
-    ${services.map(([t, d], i) => `<div class="svc-i reveal" style="--i:${i}"><span class="svc-n">${AR_NUM(i + 1)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
-  </div>
-  <div class="svc-cta">${linkArrow('/feedback', 'أرسل ملاحظة')}</div>
-</section>`;
+  const servicesHtml = experienceSection(branches) + deliverySection();
 
   const reviewsHtml = reviews.length ? `
 <section class="reviews-s" aria-labelledby="rev-title">
-  ${head(5, '<span id="rev-title">من تجارب عملائنا</span>', 'تجارب مختارة من Google بنصها الأصلي.')}
+  ${head(4, '<span id="rev-title">وش قالوا عنّا</span>', 'من Google، بكلامهم.')}
   <div class="rev-row">${reviews.slice(0, 3).map((r) => `<figure class="rev reveal"><blockquote>«${esc(r.text)}»</blockquote>
     <figcaption>${esc(r.author || 'عميل')} · ${esc(r.branch)} · ${'★'.repeat(r.rating)} · ${esc(formatDate(r.review_time))} · Google</figcaption></figure>`).join('')}</div>
 </section>` : '';
 
   const faqHtml = `
 <section class="faq-s" id="faq" aria-labelledby="faq-title">
-  ${head(reviews.length ? 6 : 5, '<span id="faq-title">أسئلة متكررة</span>')}
+  ${head(reviews.length ? 5 : 4, '<span id="faq-title">أسئلتكم</span>')}
   <div class="faq-list">${faqs.map((f) => `<details class="qa"><summary><span>${esc(f.question)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${esc(f.answer)}</p></div></details>`).join('')}</div>
 </section>`;
 
@@ -201,9 +211,9 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   return layout({
     path: '/', site, branches, jsonLd, intro: { autoplay: intro, sections },
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
-    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + offersHtml + rail('wheelie')
-      + branchesHtml + rail('spin') + servicesHtml + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
-    bodyClass: 'home',
+    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + servicesHtml + offersHtml + rail('wheelie')
+      + branchesHtml + rail('spin') + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
+    bodyClass: 'home on-dark',
   });
 }
 
@@ -215,7 +225,7 @@ function sectionSheet(s, branches) {
       <h2 id="sheet-${esc(s.slug)}">${esc(s.name)}</h2>
       <p class="sheet-tag">${esc(s.tagline)}</p>
       <p>${esc(s.description)}</p>
-      <p class="label">استفسر من الفرع</p>
+      <p class="label">اسأل الفرع</p>
       <ul class="sheet-list">
         ${branches.filter((b) => s.branchIds.includes(b.id)).map((b) => `<li><span><b>${esc(b.name)}</b>${status(b)}</span>
           <a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b, { section: s })))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب</span><i aria-hidden="true"></i></a></li>`).join('')}
@@ -231,7 +241,7 @@ function offerRow(o, i, branches, sections) {
     <span class="o-n">${AR_NUM(i + 1)}</span>
     <span class="o-win">${win(o, kind)}</span>
     <span class="o-body"><b>${esc(o.title)}</b><span>${esc(o.summary || '')}</span></span>
-    <span class="o-meta">${o.discount ? `<em>${esc(o.discount)}</em>` : ''}<span>${esc(bn.join(' · '))}</span><span>حتى ${esc(formatDate(o.ends_at))}</span></span>
+    <span class="o-meta">${o.discount ? `<em>${esc(o.discount)}</em>` : ''}<span>${esc(bn.join(' · '))}</span><span>لين ${esc(formatDate(o.ends_at))}</span></span>
   </a>`;
 }
 
@@ -264,6 +274,8 @@ function branchLd(b) {
 // غلاف الصفحات الداخلية: مساحة خضراء بعنوان كبير ونافذة العربة
 export function pageHead({ crumbs = [], title, lead = '', aside = '', kind, item }) {
   return `<section class="p-head">
+    <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+    ${CART('ph-mark')}
     <div class="p-head-copy">
       <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a>${crumbs.map(([h, t]) => `<span>/</span><a href="${h}">${t}</a>`).join('')}</nav>
       <h1 class="reveal-lines">${title}</h1>
@@ -276,6 +288,18 @@ export function pageHead({ crumbs = [], title, lead = '', aside = '', kind, item
 
 // ———————————————————— صفحة الفرع ————————————————————
 
+// «ساعة الفرع»: حلقة ذهبية تنقص مع ما بقي من دوام اليوم، أو تعد حتى الافتتاح
+function liveRing(b) {
+  const s = b.status || {};
+  if (!s.known) return '';
+  const at = s.open ? s.closesAt : s.opensAt;
+  if (!at) return '';
+  return `<div class="live-ring ${s.open ? 'is-open' : 'is-closed'}" data-live-ring data-at="${esc(at)}" data-open="${s.open ? 1 : 0}" aria-hidden="true">
+    <svg viewBox="0 0 120 120"><circle class="lr-bg" cx="60" cy="60" r="52"/><circle class="lr-fg" cx="60" cy="60" r="52" pathLength="1"/>${Array.from({ length: 12 }, (_, i) => `<line x1="60" y1="4" x2="60" y2="${i % 3 ? 9 : 13}" transform="rotate(${i * 30} 60 60)"/>`).join('')}</svg>
+    <span class="lr-t"><small>${s.open ? 'نسكّر بعد' : 'نفتح بعد'}</small><b data-lr-left>—</b></span>
+  </div>`;
+}
+
 export function branchPage({ site, branch: b, branches, sections, offers }) {
   const secs = sections.filter((s) => b.sectionIds.includes(s.id));
   const wk = weekTable(b);
@@ -283,7 +307,7 @@ export function branchPage({ site, branch: b, branches, sections, offers }) {
   const mapQuery = b.lat != null ? `${b.lat},${b.lng}` : `${b.name} المدينة المنورة`;
   const body = `
 ${pageHead({ crumbs: [['/#branches', 'الفروع']], title: esc(b.name), lead: esc(b.tagline), kind: 'mall', item: b,
-    aside: `<div class="p-head-meta">${status(b)}<a class="ul" href="tel:${esc(b.phone)}" dir="ltr" data-track="call_click" data-branch="${b.id}">${esc(b.phone)}</a></div><div class="p-head-acts">${waBtn(b, {}, 'واتساب الفرع')}${b.maps_url ? linkArrow(esc(b.maps_url), 'الاتجاهات', `target="_blank" rel="noopener" data-track="directions_click" data-branch="${b.id}"`) : ''}</div>` })}
+    aside: `${liveRing(b)}<div class="p-head-meta">${status(b)}<a class="ul" href="tel:${esc(b.phone)}" dir="ltr" data-track="call_click" data-branch="${b.id}">${esc(b.phone)}</a></div><div class="p-head-acts">${waBtn(b, {}, 'واتساب الفرع')}${b.maps_url ? linkArrow(esc(b.maps_url), 'الاتجاهات', `target="_blank" rel="noopener" data-track="directions_click" data-branch="${b.id}"`) : ''}</div>` })}
 <section class="sheetwrap">
   <div class="cols">
     <div class="col">
@@ -321,7 +345,7 @@ ${contactDialog(branches)}`;
 // ———————————————————— العروض ————————————————————
 
 export function offersPage({ site, branches, sections, offers }) {
-  const body = `${pageHead({ title: 'العروض', lead: 'العروض السارية في فروع ماك سنتر ومجمع عادل الدولي.' })}
+  const body = `${pageHead({ title: 'العروض', lead: 'كل العروض الشغّالة الحين، في كل فروعنا.' })}
   <section class="offers-s">
     ${offers.length ? `<div class="offer-list">${offers.map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>` : `<div class="offers-empty"><p class="big-quote">لا توجد عروض سارية الآن. <span>العرض القادم يصل لمشتركينا أولًا.</span></p><a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a></div>`}
   </section>${contactDialog(branches)}`;
@@ -398,7 +422,7 @@ export function subscribePage({ site, branches, sections, values = {}, errors = 
     <p class="muted small">لا يكتمل الاشتراك إلا بعد وصول رسالتك. ولإيقافه في أي وقت أرسل «إيقاف».</p>
   </form>`;
   return layout({ title: 'الاشتراك في العروض', path: '/subscribe', site, branches, bodyClass: 'page-form',
-    body: formShell({ title: 'اختر ما يهمك<br>ودع العروض تصلك', kind: 'dress', steps: ['اختر الفروع والأقسام', 'اضغط «متابعة إلى واتساب»', 'أرسل الرسالة الجاهزة بنفسك'], form }) });
+    body: formShell({ title: 'اختر اللي يهمك<br>والعرض يجيك', kind: 'dress', steps: ['فروعك وأقسامك', 'اضغط «متابعة إلى واتساب»', 'أرسل الرسالة الجاهزة، وخلاص'], form }) });
 }
 
 function statusVisual() {
@@ -462,7 +486,7 @@ export function feedbackPage({ site, branches, sections, values = {}, errors = {
   </form>`;
   const extra = `<div class="g-note"><p>يمكنك أيضًا مشاركة تجربتك علنًا على Google، أيًا كانت.</p><div class="row-links">${branches.map((b) => linkArrow(esc(b.google_review_url || b.maps_url), esc(b.short_name), `target="_blank" rel="noopener" data-track="google_review_click" data-branch="${b.id}"`)).join('')}</div></div>`;
   return layout({ title: 'الملاحظات والشكاوى', path: '/feedback', site, branches, bodyClass: 'page-form',
-    body: formShell({ title: 'رأيك يصنع<br>تجربة أفضل', lead: 'تحصل على رقم متابعة فور الإرسال، وإذا تركت رقمك يتواصل معك موظف الفرع المختص.', kind: 'home', form, extra }) });
+    body: formShell({ title: 'قول اللي<br>في خاطرك', lead: 'يوصلك رقم متابعة على طول. ولو تركت رقمك، يكلمك موظف الفرع.', kind: 'home', form, extra }) });
 }
 
 export function feedbackDonePage({ site, branches, ticket, result }) {

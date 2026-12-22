@@ -6,6 +6,7 @@ import { trackEvent } from '../modules/events.js';
 import * as A from '../modules/auth.js';
 import * as M from '../modules/plus.js';
 import * as V from '../views/plus-pages.js';
+import { stylePage } from '../views/style-page.js';
 import * as AW from '../modules/applewallet.js';
 import * as ERP from '../modules/erp.js';
 
@@ -25,6 +26,7 @@ export function plusRoutes(router, db) {
   };
 
   // ————— صفحات العملاء —————
+  router.get('/style', (req, res) => html(res, stylePage(common())));
   router.get('/plus', (req, res) => {
     const ref = String(req.query.ref || '').toUpperCase().slice(0, 10);
     const refOwner = ref ? db.prepare("SELECT id FROM members WHERE ref_code = ? AND status = 'active'").get(ref) : null;

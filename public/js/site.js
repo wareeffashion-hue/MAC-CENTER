@@ -646,4 +646,107 @@
     firstField?.focus({ preventScroll: true });
   }
 
+  // ——— «مشوارك علينا»: خط ذهبي تسوقه العربة عبر محطات الخدمات مع التمرير ———
+  const xp = $('[data-xp]');
+  if (xp) {
+    const track = $('[data-xp-track]', xp), svg = $('[data-xp-svg]', xp), path = $('[data-xp-path]', xp), bg = $('[data-xp-bg]', xp), rider = $('[data-xp-rider]', xp);
+    const sts = $$('[data-xp-st]', xp);
+    let pts = [], total = 0, nodeAt = [], lastL = -1, xpTick = false;
+    const build = () => {
+      const tr = track.getBoundingClientRect();
+      svg.setAttribute('viewBox', `0 0 ${tr.width} ${tr.height}`);
+      const nodes = sts.map((st) => { const r = $('[data-xp-node]', st).getBoundingClientRect(); return [r.left + r.width / 2 - tr.left, r.top + r.height / 2 - tr.top]; });
+      if (!nodes.length) return;
+      // الجهة الفارغة بجوار كل محطة (عكس جهة بطاقتها)
+      const sideOf = (k, x) => { const c = $('.xp-card', sts[k]).getBoundingClientRect(); return (c.left + c.width / 2 - tr.left) > x ? -1 : 1; };
+      const wide = tr.width > 860, A = wide ? Math.min(220, tr.width * 0.2) : 0;
+      let d = `M${nodes[0][0]} ${Math.max(-80, nodes[0][1] - 260)} L${nodes[0][0]} ${nodes[0][1]}`;
+      for (let i = 1; i < nodes.length; i++) {
+        const [x0, y0] = nodes[i - 1], [x1, y1] = nodes[i], dy = y1 - y0;
+        // كل مقطع ينعطف نحو الجهة الفارغة، فيتلوى الخط كطريق بين البطاقات
+        const s0 = sideOf(i - 1, x0), s1 = sideOf(i, x1);
+        d += ` C${x0 + s0 * A} ${y0 + dy * 0.5} ${x1 + s1 * A} ${y1 - dy * 0.5} ${x1} ${y1}`;
+      }
+      const last = nodes[nodes.length - 1];
+      d += ` L${last[0]} ${last[1] + 120}`;
+      path.setAttribute('d', d); bg.setAttribute('d', d);
+      total = path.getTotalLength();
+      path.style.strokeDasharray = `${total} ${total}`;
+      pts = [];
+      const N = 600;
+      for (let i = 0; i <= N; i++) { const p = path.getPointAtLength((total * i) / N); pts.push([p.x, p.y]); }
+      nodeAt = nodes.map(([nx, ny]) => { let best = 0, bd = Infinity; pts.forEach(([x, y], i) => { const dd = (x - nx) ** 2 + (y - ny) ** 2; if (dd < bd) { bd = dd; best = i; } }); return (total * best) / N; });
+      lastL = -1; draw();
+    };
+    const draw = () => {
+      xpTick = false;
+      if (!pts.length) return;
+      if (reduce) { path.style.strokeDashoffset = 0; sts.forEach((s) => s.classList.add('on')); return; }
+      const tr = track.getBoundingClientRect();
+      const target = innerHeight * 0.62 - tr.top;
+      // أبعد نقطة على المسار لم تتجاوز خط القراءة
+      let i = 0; while (i < pts.length - 1 && pts[i + 1][1] <= target) i++;
+      if (pts[0][1] > target) i = -1;
+      const L = i < 0 ? 0 : (total * i) / (pts.length - 1);
+      if (Math.abs(L - lastL) < 0.5) return;
+      lastL = L;
+      path.style.strokeDashoffset = total - L;
+      sts.forEach((s, k) => s.classList.toggle('on', L >= nodeAt[k] - 2));
+      const p = pts[Math.max(0, i)], q = pts[Math.min(pts.length - 1, Math.max(0, i) + 4)];
+      const tilt = clamp(Math.atan2(q[1] - p[1], q[0] - p[0]) * 57.3 - 90, -28, 28);
+      const w = rider.offsetWidth;
+      rider.style.transform = `translate(${p[0] - w / 2}px, ${p[1] - w * 0.62}px) rotate(${tilt * 0.3}deg)`;
+      rider.classList.toggle('on', L > 4 && L < total - 4);
+    };
+    const req = () => { if (!xpTick) { xpTick = true; requestAnimationFrame(draw); } };
+    build();
+    addEventListener('scroll', req, { passive: true });
+    addEventListener('resize', () => requestAnimationFrame(build));
+    document.fonts?.ready.then(build);
+    if ('ResizeObserver' in window) new ResizeObserver(() => requestAnimationFrame(build)).observe(track);
+  }
+
+  // ——— خريطة التوصيل: ترسم نفسها حين تظهر ———
+  const dm = $('[data-dm]');
+  if (dm) {
+    if (!('IntersectionObserver' in window)) dm.classList.add('in');
+    else { const o = new IntersectionObserver(([en]) => { if (en.isIntersecting) { dm.classList.add('in'); o.disconnect(); } }, { threshold: 0.3 }); o.observe(dm); }
+  }
+
+  // ——— إمالة نوافذ الأقسام مع لمعة تتبع المؤشر ———
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    $$('.dept-win').forEach((w) => {
+      w.addEventListener('pointermove', (e) => {
+        const r = w.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        w.classList.add('tilting');
+        w.style.setProperty('--tx', `${(x - 0.5) * 16}deg`); w.style.setProperty('--ty', `${(0.5 - y) * 12}deg`);
+        w.style.setProperty('--gx', `${x * 100}%`); w.style.setProperty('--gy', `${y * 100}%`);
+      });
+      w.addEventListener('pointerleave', () => { w.classList.remove('tilting'); w.style.setProperty('--tx', '0deg'); w.style.setProperty('--ty', '0deg'); });
+    });
+  }
+
+  // ——— «ساعة الفرع»: ما بقي حتى الإغلاق أو الافتتاح ———
+  $$('[data-live-ring]').forEach((ring) => {
+    const at = Date.parse(ring.dataset.at), open = ring.dataset.open === '1', out = $('[data-lr-left]', ring);
+    const span = 12 * 3600_000; // الحلقة الكاملة = ١٢ ساعة
+    const fmt = (ms) => { const m = Math.max(0, Math.round(ms / 60000)); const h = Math.floor(m / 60), mm = m % 60; const n = (v) => String(v).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]); return h ? `${n(h)}س ${n(mm)}د` : `${n(mm)} د`; };
+    const tick = () => {
+      const left = at - Date.now();
+      if (left <= 0) { out.textContent = open ? 'أغلق' : 'فتح'; ring.style.setProperty('--off', open ? 1 : 0); return; }
+      out.textContent = fmt(left);
+      const f = Math.min(1, left / span);
+      ring.style.setProperty('--off', String(open ? 1 - f : f));
+    };
+    tick(); setInterval(tick, 30_000);
+  });
+
+  // ——— أزرار مغناطيسية: تميل نحو المؤشر قليلًا ———
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    $$('.btn, .h3-boost').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`; });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
 })();

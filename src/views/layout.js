@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public')
 const version = (file) => {
   try { return createHash('sha1').update(readFileSync(join(root, file))).digest('hex').slice(0, 10); } catch { return '0'; }
 };
-export const ASSET_V = { css: version('css/site.css'), js: version('js/site.js'), sting: version('js/sting.js'), ride: version('js/ride.js') };
+export const ASSET_V = { css: version('css/site.css'), js: version('js/site.js'), sting: version('js/sting.js'), ride: version('js/ride.js'), hero3d: version('js/hero3d.js'), style: version('js/style.js') };
 
 const inlineSvg = (file, cls) => readFileSync(join(root, 'img', file), 'utf8').replace('<svg ', `<svg class="${cls}" `).replace(/<style>.*?<\/style>/, '');
 export const LOGO_H = inlineSvg('logo-horizontal.svg', 'logo');
@@ -25,6 +25,7 @@ export const CART = (cls = '') => `<svg class="cart-mark ${cls}" viewBox="${mark
 
 export const NAV = [
   ['/#departments', 'الأقسام'],
+  ['/#services', 'خدماتنا'],
   ['/offers', 'العروض'],
   ['/plus', 'MAC+‎'],
   ['/occasion', 'عندك مناسبة؟'],
@@ -84,7 +85,7 @@ ${noindex ? '<meta name="robots" content="noindex">' : `<link rel="canonical" hr
 ${bodyClass.includes('home') ? `<script src="/js/ride.js?v=${ASSET_V.ride}" defer></script>` : ''}
 ${jsonLd ? `<script type="application/ld+json">${JSON.stringify(jsonLd).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
-<body class="${bodyClass}${dark ? ' on-dark' : ''}${intro?.autoplay ? ' has-intro' : ''}">
+<body class="${bodyClass}${dark || /class="p-head/.test(body) ? ' on-dark' : ''}${intro?.autoplay ? ' has-intro' : ''}">
 ${intro ? introMarkup(intro) : ''}
 <a class="skip" href="#main">تخطَّ إلى المحتوى</a>
 <header class="hdr" data-hdr>
@@ -94,7 +95,7 @@ ${intro ? introMarkup(intro) : ''}
   </div>
   <nav class="nav" aria-label="القائمة الرئيسية">${NAV.filter((n) => !n[2]).map(([h, t]) => `<a href="${h}" class="ul">${t}</a>`).join('')}</nav>
   <div class="hdr-end">
-    <a class="hdr-cta ul" href="/subscribe">اشترك في العروض</a>
+    <a class="hdr-cta ul" href="/subscribe">وصّلني العروض</a>
   </div>
 </header>
 <div class="road" aria-hidden="true" data-road><span class="road-cart">${CART()}</span></div>
@@ -115,8 +116,8 @@ ${body}
 </main>
 <footer class="ftr">
   <div class="ftr-top">
-    <p class="ftr-say reveal-lines">عروضك، <span>كما تختارها.</span></p>
-    <a class="link-arrow lg" href="/subscribe"><span>اشترك في العروض عبر واتساب</span><i aria-hidden="true"></i></a>
+    <p class="ftr-say reveal-lines">عرضك.. <span>على مزاجك.</span></p>
+    <a class="link-arrow lg" href="/subscribe"><span>وصّلني العروض على واتساب</span><i aria-hidden="true"></i></a>
   </div>
   <div class="ftr-cols">
     <div>
