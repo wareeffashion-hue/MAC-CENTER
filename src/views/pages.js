@@ -1,7 +1,7 @@
 import { esc } from '../http.js';
 import { config } from '../config.js';
 import { layout, CART, AR_NUM } from './layout.js';
-import { arch, engine } from './art.js';
+import { arch, engine, CART_LINE } from './art.js';
 import { weekTable, openingHoursSpec } from '../lib/hours.js';
 import { formatDate, isoToRiyadhLocal } from '../lib/time.js';
 import { SERVICE_LABELS, CONSENT_TEXT, waLink, inquiryText } from '../modules/catalog.js';
@@ -65,28 +65,55 @@ function occasionHero() {
 
 const rail = (stunt) => `<div class="ride-rail" data-ride="${stunt}" aria-hidden="true"></div>`;
 
+const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const DEPT_IMG = {
+  'family-fashion': '/img/art/dept-family-fashion.webp', 'occasion-dresses': '/img/art/dept-occasion-dresses.webp',
+  'shoes-bags': '/img/art/dept-shoes-bags.webp', furnishings: '/img/art/dept-furnishings.webp',
+  toys: '/img/art/dept-toys.webp', stationery: '/img/art/dept-stationery.webp',
+};
+
 export function homePage({ site, branches, sections, offers, faqs, reviews, intro, occasionPreview }) {
   const title = (site.heroTitle || 'اختيارات العائلة في وجهة واحدة').split(' ');
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
+  // «ستايل حياة»: صورة بطل استوديو بالزمردي، وكلمة ضخمة رفيعة تمر فوقها، والعربة خط ذهبي يصعد المنحنى
   const hero = `
-<section class="hero" id="main-hero" aria-labelledby="hero-title" data-hero>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">
-        <span class="ln"><span>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
-        <span class="ln light"><span>${esc(title.slice(cut + 1).join(' '))}</span></span>
-      </h1>
-      <p class="hero-lead">${esc(site.heroText || '')}</p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
-        ${linkArrow('#branches', 'اكتشف الفروع')}
-      </div>
-    </div>
-    ${engine(sections)}
+<section class="hero art-hero" id="main-hero" aria-labelledby="hero-title" data-hero data-art-hero>
+  <picture class="ah-img" aria-hidden="true">
+    <source media="(max-width: 760px)" srcset="/img/art/hero-m.webp">
+    <img src="/img/art/hero-d-1400.webp" srcset="/img/art/hero-d-1400.webp 1400w, /img/art/hero-d.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="ah-veil" aria-hidden="true"></div>
+  <div class="ah-meta" aria-hidden="true">
+    <span><small>من</small>المدينة المنورة</span>
+    <span><small>تحت سقف واحد</small>${AR(sections.length)} أقسام · ${AR(branches.length)} فروع</span>
+    <span><small>التوصيل</small>لجميع مناطق المملكة</span>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
+  <h1 id="hero-title" class="ah-title">
+    <span class="sr">ماك سنتر: </span>
+    <span class="ah-word" data-ah-word>ستـــايل</span>
+    <span class="ah-sel"><span>حياة</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
+  </h1>
+  <div class="ah-copy">
+    <p class="ah-k">${esc(site.heroTitle || 'اختيارات العائلة في وجهة واحدة')}</p>
+    <p class="ah-lead">${esc(site.heroText || '')}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
+      ${linkArrow('#branches', 'اكتشف الفروع')}
+    </div>
+  </div>
+  <div class="ah-glass" aria-hidden="true">
+    <div><b>${AR(sections.length)}</b><span>أقسام للعائلة</span></div>
+    <div><b>${AR(branches.length)}</b><span>فروع في المدينة</span></div>
+    <div><b>٢٤</b><span>دفعة مع تابي وتمارا</span></div>
+  </div>
+  <svg class="ah-ride" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ah-trail" x1="0" x2="1"><stop offset="0" stop-color="#FFBA1D" stop-opacity="0"/><stop offset="1" stop-color="#FFBA1D"/></linearGradient></defs>
+    <path class="ah-curve" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-curve/>
+    <path class="ah-trail" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-trail/>
+  </svg>
+  <svg class="ah-cart" viewBox="380 870 450 300" aria-hidden="true" data-ah-cart><path d="${CART_LINE}"/><circle cx="633.8" cy="1125.7" r="22.2"/><circle cx="704.5" cy="1125.7" r="22.2"/><path d="M405.9 967h72M428 1022h72M414 1076h76"/></svg>
 </section>`;
 
   const about = `
@@ -97,26 +124,29 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 </section>`;
 
   const departments = `
-<section class="depts" id="departments" aria-labelledby="dept-title" data-hscroll>
-  <div class="depts-sticky">
-    <div class="depts-head">
-      ${head(1, '<span id="dept-title">الأقسام</span>', 'ست وجهات تحت سقف واحد. اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.')}
-      <div class="depts-progress" aria-hidden="true"><i data-hprogress></i></div>
-    </div>
-    <div class="depts-track" data-htrack>
-      ${sections.map((s, i) => {
-        const av = branches.filter((b) => s.branchIds.includes(b.id));
-        return `<article class="dept" id="sec-${esc(s.slug)}">
-          <button class="dept-win" type="button" data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}: التفاصيل والاستفسار">${win(s, s.art, { draw: true })}</button>
-          <div class="dept-body">
-            <span class="dept-n">${AR_NUM(i + 1)}</span>
-            <h3>${esc(s.name)}</h3>
-            <p>${esc(s.tagline)}</p>
-            <p class="dept-meta">${av.length === branches.length ? 'في جميع الفروع' : av.map((b) => esc(b.short_name)).join(' · ')}</p>
-          </div>
-        </article>`;
-      }).join('')}
-    </div>
+<section class="depts art-depts" id="departments" aria-labelledby="dept-title">
+  <div class="ad-head">
+    <p class="ad-k">الأقسام</p>
+    <h2 id="dept-title" class="ad-title">ست وجهات <span>تحت سقف واحد</span></h2>
+    <p class="ad-sub">اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.</p>
+  </div>
+  <div class="ad-grid">
+    ${sections.map((s, i) => {
+      const av = branches.filter((b) => s.branchIds.includes(b.id));
+      const img = DEPT_IMG[s.slug];
+      return `<article class="ad-card" id="sec-${esc(s.slug)}" style="--i:${i}">
+        <button class="ad-btn" type="button" data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}: التفاصيل والاستفسار">
+          <span class="ad-media">${img ? `<img src="${img}" alt="" width="900" height="1125" loading="lazy" decoding="async">` : win(s, s.art, { draw: true })}</span>
+          <span class="ad-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <span class="ad-body">
+            <span class="ad-name">${esc(s.name)}</span>
+            <span class="ad-tag">${esc(s.tagline)}</span>
+            <span class="ad-meta">${av.length === branches.length ? 'في جميع الفروع' : av.map((b) => esc(b.short_name)).join(' · ')}</span>
+          </span>
+          <span class="ad-go" aria-hidden="true"></span>
+        </button>
+      </article>`;
+    }).join('')}
   </div>
   ${sections.map((s) => sectionSheet(s, branches)).join('')}
 </section>`;
@@ -199,11 +229,11 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   };
 
   return layout({
-    path: '/', site, branches, jsonLd, intro: { autoplay: intro, sections },
+    path: '/', site, branches, jsonLd, intro: { autoplay: false, sections },
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
-    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + offersHtml + rail('wheelie')
-      + branchesHtml + rail('spin') + servicesHtml + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
-    bodyClass: 'home',
+    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + about + departments + offersHtml
+      + branchesHtml + servicesHtml + reviewsHtml + faqHtml + contactDialog(branches),
+    bodyClass: 'home art on-dark',
   });
 }
 

@@ -426,6 +426,49 @@
   }, { passive: true });
   scrubWords();
 
+
+  // ——— «ستايل حياة»: العربة خط ذهبي يصعد منحنى البطل ويترك أثرًا يتلاشى ———
+  const ah = document.querySelector('[data-art-hero]');
+  if (ah) {
+    const svg = ah.querySelector('.ah-ride'), curve = ah.querySelector('[data-ah-curve]'), trail = ah.querySelector('[data-ah-trail]'), cart = ah.querySelector('[data-ah-cart]');
+    const L = curve.getTotalLength(), still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    let intro = still ? 1 : 0, t0 = 0, raf = 0;
+    const place = () => {
+      const r = svg.getBoundingClientRect(), hr = ah.getBoundingClientRect();
+      const sc = Math.min(1, Math.max(0, -hr.top / (hr.height * .7)));
+      const p = Math.min(.985, .08 + intro * .52 + sc * .4);
+      const a = curve.getPointAtLength(p * L), b = curve.getPointAtLength(Math.min(L, p * L + 6));
+      const sx = r.width / 1440, sy = r.height / 300;
+      const x = a.x * sx + (r.left - hr.left), y = a.y * sy + (r.top - hr.top);
+      const ang = Math.atan2((b.y - a.y) * sy, (b.x - a.x) * sx) * 180 / Math.PI;
+      const w = cart.getBoundingClientRect().width || 60;
+      cart.style.transform = `translate(${x - w * .55}px, ${y - w * .62}px) rotate(${ang}deg)`;
+      const tl = Math.min(p * L, L * .42);
+      trail.style.strokeDasharray = `${tl} ${L * 2}`;
+      trail.style.strokeDashoffset = `${-(p * L - tl)}`;
+      const g = svg.querySelector('#ah-trail');
+      g.setAttribute('gradientUnits', 'userSpaceOnUse');
+      const s0 = curve.getPointAtLength(p * L - tl);
+      g.setAttribute('x1', s0.x); g.setAttribute('y1', s0.y); g.setAttribute('x2', a.x); g.setAttribute('y2', a.y);
+    };
+    const tick = (now) => {
+      if (!t0) t0 = now;
+      const k = Math.min(1, (now - t0 - 900) / 2600);
+      intro = k <= 0 ? 0 : 1 - Math.pow(1 - k, 3);
+      place();
+      if (k < 1) raf = requestAnimationFrame(tick);
+    };
+    cart.classList.add('on');
+    if (still) place(); else raf = requestAnimationFrame(tick);
+    addEventListener('scroll', () => requestAnimationFrame(place), { passive: true });
+    addEventListener('resize', place);
+  }
+  const adCards = document.querySelectorAll('.ad-card');
+  if (adCards.length && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    adCards.forEach((c) => io.observe(c));
+  } else adCards.forEach((c) => c.classList.add('in'));
+
   // ——— اللوحات الجانبية ———
   function openSheet(d, opener) {
     if (!d || d.open) return;
