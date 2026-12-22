@@ -72,10 +72,16 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
-  // «ذهب سايل»: الواجهة سائل ذهب على زمرد، العنوان والعربة مصبوبين منه ويذوبون باللمس. دون WebGL2 يبقى العنوان العادي ومحرك العربة
+  // «عربة الذهب»: عربة الشعار مجسمة فوق قبة خضراء مضلعة، والأقسام تدور حولها. دون WebGL يبقى محرك العربة الخطي
+  const orbit = sections.slice(0, 6).map((s) => `<button type="button" class="h3-item" data-h3-item data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}">
+      <svg viewBox="0 0 200 200" aria-hidden="true">${(LINES[s.art] || LINES.mall).map((d) => `<path d="${d}"/>`).join('')}</svg>
+      <span>${esc(s.name.length > 16 ? s.name.split(' ')[0] : s.name)}</span></button>`).join('');
   const hero = `
-<section class="hero hero3d liquid" id="main-hero" aria-labelledby="hero-title" data-hero data-liquid>
-  <canvas class="h3-canvas" data-liq-canvas aria-hidden="true"></canvas>
+<section class="hero hero3d" id="main-hero" aria-labelledby="hero-title" data-hero data-hero3d>
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
+  <canvas class="h3-canvas" data-h3-canvas aria-hidden="true"></canvas>
+  <div class="h3-glow" aria-hidden="true"></div>
+  <div class="h3-items">${orbit}</div>
   <div class="h3-meta h3-meta-top" aria-hidden="true">
     <span><small>من</small>المدينة المنورة</span>
     <span><small>تحت سقف واحد</small>${toAr(sections.length)} أقسام · ${toAr(branches.length)} فروع</span>
@@ -84,8 +90,8 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title">
-        <span class="ln"><span data-liq-text>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
-        <span class="ln light"><span class="h3-sel"><span data-liq-text>${esc(title.slice(cut + 1).join(' '))}</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></span>
+        <span class="ln"><span>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
+        <span class="ln light"><span class="h3-sel">${esc(title.slice(cut + 1).join(' '))}<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></span>
       </h1>
       <p class="hero-lead">${esc(site.heroText || '')}</p>
       <div class="hero-ctas">
@@ -96,13 +102,13 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
     ${engine(sections)}
   </div>
   <div class="h3-meta h3-meta-bottom" aria-hidden="true">
-    <span>المس الذهب.. وشوفه يذوب</span>
-    <button type="button" class="h3-boost" data-liq-boost tabindex="-1">اسكب</button>
+    <span>حرّك الماوس.. واضغط العربة</span>
+    <button type="button" class="h3-boost" data-h3-boost tabindex="-1">انطلق</button>
     <span>ستايل حياة</span>
   </div>
   <svg class="curve curve-b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0V10H0Z"/></svg>
   <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
-  <script type="module" src="/js/liquid.js?v=${ASSET_V.liquid}"></script>
+  <script type="module" src="/js/hero3d.js?v=${ASSET_V.hero3d}"></script>
 </section>`;
 
   const about = `

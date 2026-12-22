@@ -1141,17 +1141,3 @@ html.js .xp-st.on .xp-card { opacity: 1; transform: none; border-color: rgba(255
 
 /* أزرار مغناطيسية */
 .btn, .h3-boost { transition: transform .5s var(--out), color .4s var(--out); }
-
-/* ——— «ذهب سايل»: الواجهة سائل حقيقي، والعنوان مصبوب منه ——— */
-.hero3d.liquid { background: radial-gradient(70% 70% at 50% 55%, #0C5438 0%, #031A11 100%); }
-.hero3d.liquid::after { opacity: .18; }
-.hero3d.liq-on .h3-canvas { opacity: 1; }
-.hero3d.liq-on .engine { visibility: hidden; }
-.hero3d.liq-on .h3-boost { display: inline-block; }
-.hero3d.liq-on [data-liq-text] { color: transparent; -webkit-text-fill-color: transparent; background: none; animation: none; text-shadow: none; }
-.hero3d.liq-on .hero-title .light .h3-sel { background: none; animation: none; -webkit-text-fill-color: transparent; color: transparent; }
-.hero3d.liq-on .h3-sel i { opacity: .9; }
-.hero3d.liq-on .hero-copy { pointer-events: none; }
-.hero3d.liq-on .hero-lead, .hero3d.liq-on .hero-ctas { pointer-events: auto; position: relative; }
-.hero3d.liq-on .hero-lead { text-shadow: 0 1px 14px rgba(2, 20, 13, .7); }
-.hero3d.liquid { touch-action: pan-y; }

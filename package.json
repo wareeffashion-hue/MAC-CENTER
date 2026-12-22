@@ -13,7 +13,7 @@
     "seed:demo": "node --no-warnings=ExperimentalWarning scripts/demo.js",
     "create-admin": "node --no-warnings=ExperimentalWarning scripts/create-admin.js",
     "test": "node --no-warnings=ExperimentalWarning --test \"test/*.test.js\"",
-    "build:client": "esbuild client/hero3d.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=public/js/hero3d.js && esbuild client/liquid.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=public/js/liquid.js"
+    "build:client": "esbuild client/hero3d.js --bundle --format=esm --minify --target=es2020 --legal-comments=none --outfile=public/js/hero3d.js"
   },
   "dependencies": {
     "@whiskeysockets/baileys": "7.0.0-rc14",
