@@ -1,7 +1,7 @@
 import { esc } from '../http.js';
 import { config } from '../config.js';
-import { layout, CART, AR_NUM } from './layout.js';
-import { arch, engine } from './art.js';
+import { layout, CART, AR_NUM, ASSET_V } from './layout.js';
+import { arch, engine, LINES } from './art.js';
 import { experienceSection, deliverySection } from './experience.js';
 import { weekTable, openingHoursSpec } from '../lib/hours.js';
 import { formatDate, isoToRiyadhLocal } from '../lib/time.js';
@@ -71,23 +71,41 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
+  // «عربة الذهب»: عربة الشعار مجسمة فوق قبة خضراء مضلعة، والأقسام تدور حولها. دون WebGL يبقى محرك العربة الخطي
+  const orbit = sections.slice(0, 6).map((s) => `<button type="button" class="h3-item" data-h3-item data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}">
+      <svg viewBox="0 0 200 200" aria-hidden="true">${(LINES[s.art] || LINES.mall).map((d) => `<path d="${d}"/>`).join('')}</svg>
+      <span>${esc(s.name.length > 16 ? s.name.split(' ')[0] : s.name)}</span></button>`).join('');
   const hero = `
-<section class="hero" id="main-hero" aria-labelledby="hero-title" data-hero>
+<section class="hero hero3d" id="main-hero" aria-labelledby="hero-title" data-hero data-hero3d>
+  <canvas class="h3-canvas" data-h3-canvas aria-hidden="true"></canvas>
+  <div class="h3-glow" aria-hidden="true"></div>
+  <div class="h3-items">${orbit}</div>
+  <div class="h3-meta h3-meta-top" aria-hidden="true">
+    <span><small>المتجر</small>ماك سنتر · المدينة المنورة</span>
+    <span><small>تحت سقف واحد</small>${AR_NUM(sections.length)} أقسام · ${AR_NUM(branches.length)} فروع</span>
+    <span><small>التوصيل</small>لكل المملكة خلال ٤٨–٧٢ ساعة</span>
+  </div>
   <div class="hero-grid">
     <div class="hero-copy">
       <h1 id="hero-title" class="hero-title">
         <span class="ln"><span>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
-        <span class="ln light"><span>${esc(title.slice(cut + 1).join(' '))}</span></span>
+        <span class="ln light"><span class="h3-sel">${esc(title.slice(cut + 1).join(' '))}<i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span></span>
       </h1>
       <p class="hero-lead">${esc(site.heroText || '')}</p>
       <div class="hero-ctas">
         <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
-        ${linkArrow('#branches', 'اكتشف الفروع')}
+        ${linkArrow('#services', 'خدماتنا')}
       </div>
     </div>
     ${engine(sections)}
   </div>
+  <div class="h3-meta h3-meta-bottom" aria-hidden="true">
+    <span>حرّك المؤشر · اضغط العربة</span>
+    <button type="button" class="h3-boost" data-h3-boost tabindex="-1">انطلق</button>
+    <span>ستايل حياة</span>
+  </div>
   <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
+  <script type="module" src="/js/hero3d.js?v=${ASSET_V.hero3d}"></script>
 </section>`;
 
   const about = `
@@ -191,7 +209,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
     body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + servicesHtml + offersHtml + rail('wheelie')
       + branchesHtml + rail('spin') + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
-    bodyClass: 'home',
+    bodyClass: 'home on-dark',
   });
 }
 
