@@ -741,4 +741,12 @@
     tick(); setInterval(tick, 30_000);
   });
 
+  // ——— أزرار مغناطيسية: تميل نحو المؤشر قليلًا ———
+  if (matchMedia('(hover: hover) and (pointer: fine)').matches && !reduce) {
+    $$('.btn, .h3-boost').forEach((b) => {
+      b.addEventListener('pointermove', (e) => { const r = b.getBoundingClientRect(); b.style.transform = `translate(${(e.clientX - r.left - r.width / 2) * 0.18}px, ${(e.clientY - r.top - r.height / 2) * 0.3}px)`; });
+      b.addEventListener('pointerleave', () => { b.style.transform = ''; });
+    });
+  }
+
 })();

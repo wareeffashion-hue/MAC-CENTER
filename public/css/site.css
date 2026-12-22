@@ -1102,3 +1102,42 @@ html.js .xp-st.on .xp-card { opacity: 1; transform: none; border-color: rgba(255
   .live-ring { width: 110px; height: 110px; }
   .offer-row:hover { transform: none; }
 }
+
+/* ———————————————— الألوان الحية: أورورا خضراء وذهبية تتنفس خلف الأقسام الداكنة ———————————————— */
+.aur { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero3d .aur, .p-head .aur { z-index: 0; }
+.p-head .aur { z-index: -1; }
+.aur i { position: absolute; width: 70vmax; height: 70vmax; border-radius: 50%; opacity: .55; will-change: transform; }
+.aur i:nth-child(1) { left: -20vmax; top: -25vmax; background: radial-gradient(closest-side, rgba(20, 160, 108, .55), transparent); }
+.aur i:nth-child(2) { right: -25vmax; top: 10%; background: radial-gradient(closest-side, rgba(255, 186, 29, .22), transparent); }
+.aur i:nth-child(3) { left: 30%; bottom: -40vmax; background: radial-gradient(closest-side, rgba(0, 100, 66, .7), transparent); }
+@media (prefers-reduced-motion: no-preference) {
+  .aur i:nth-child(1) { animation: aur-a 18s ease-in-out infinite alternate; }
+  .aur i:nth-child(2) { animation: aur-b 22s ease-in-out infinite alternate; }
+  .aur i:nth-child(3) { animation: aur-c 26s ease-in-out infinite alternate; }
+}
+@keyframes aur-a { to { transform: translate3d(18vmax, 12vmax, 0) scale(1.15); } }
+@keyframes aur-b { to { transform: translate3d(-22vmax, 14vmax, 0) scale(.85); } }
+@keyframes aur-c { to { transform: translate3d(-16vmax, -14vmax, 0) scale(1.2); } }
+
+/* ذهب سائل: لمعة تعبر الكلمات المميزة */
+.hero3d .hero-title .light .h3-sel, .xp-title em {
+  background: linear-gradient(100deg, #E89A00 0%, #FFC72E 30%, #FFF1C2 45%, #FFC72E 60%, #E89A00 100%) 0 0 / 250% 100%;
+  -webkit-background-clip: text; background-clip: text; color: transparent; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero3d .hero-title .light .h3-sel, .xp-title em { animation: gold-sweep 5.5s ease-in-out infinite; }
+}
+@keyframes gold-sweep { 0%, 15% { background-position: 100% 0; } 70%, 100% { background-position: 0 0; } }
+.h3-sel i { -webkit-text-fill-color: initial; }
+
+/* ———————————————— الأشكال: حواف بانحناء القبة بين الأقسام ———————————————— */
+.curve { position: absolute; left: 0; width: 100%; height: clamp(36px, 6vw, 90px); z-index: 3; pointer-events: none; }
+.curve path { fill: var(--ivory); }
+.curve-b { bottom: -1px; }
+.curve-t { top: -1px; }
+.statement { background: var(--offwhite); }
+.xp .curve path { fill: var(--ivory); }
+.hero3d .h3-meta-bottom { margin-bottom: clamp(30px, 5vw, 70px); }
+
+/* أزرار مغناطيسية */
+.btn, .h3-boost { transition: transform .5s var(--out), color .4s var(--out); }

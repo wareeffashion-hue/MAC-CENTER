@@ -55,6 +55,8 @@ export function experienceSection(branches) {
 
   return `
 <section class="xp" id="services" aria-labelledby="xp-title" data-xp>
+  <svg class="curve curve-t" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0H100V10Q50 -10 0 10Z"/></svg>
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <div class="xp-grain" aria-hidden="true"></div>
   <header class="xp-head">
     <p class="xp-kicker"><span>خدماتنا</span><span>٠٦ محطات</span><span>المدينة المنورة · كل المملكة</span></p>
@@ -79,6 +81,7 @@ export function experienceSection(branches) {
       </li>`).join('')}
     </ol>
   </div>
+  <svg class="curve curve-b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0V10H0Z"/></svg>
 </section>`;
 }
 

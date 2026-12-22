@@ -56,6 +56,16 @@ async function start() {
   cartMesh.scale.set(s, -s, s); // SVG محوره Y للأسفل
   const cart = new THREE.Group(); cart.add(cartMesh); scene.add(cart);
 
+  // هالة ضوء خلف العربة: ذهب في القلب وأخضر زمردي على الأطراف
+  const haloTex = (() => {
+    const c = document.createElement('canvas'); c.width = c.height = 256; const g = c.getContext('2d');
+    const r = g.createRadialGradient(128, 128, 0, 128, 128, 128);
+    r.addColorStop(0, 'rgba(255,205,90,.55)'); r.addColorStop(0.35, 'rgba(255,170,20,.18)'); r.addColorStop(0.7, 'rgba(30,180,120,.10)'); r.addColorStop(1, 'rgba(0,0,0,0)');
+    g.fillStyle = r; g.fillRect(0, 0, 256, 256); return new THREE.CanvasTexture(g.canvas);
+  })();
+  const halo = new THREE.Sprite(new THREE.SpriteMaterial({ map: haloTex, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
+  halo.scale.set(7, 7, 1); scene.add(halo);
+
   // ظل ناعم تحت العربة
   const shadowTex = (() => {
     const c = document.createElement('canvas'); c.width = c.height = 128; const g = c.getContext('2d');
@@ -127,6 +137,17 @@ async function start() {
   hero.addEventListener('pointermove', (e) => { const r = hero.getBoundingClientRect(); ptr.set(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)); });
   hero.addEventListener('pointerleave', () => ptr.set(0, 0));
   let boost = 0;
+  // السحب يلف العربة بقصور ذاتي، والنقر دون سحب يطلقها
+  let spin = 0, spinV = 0, dragX = null, dragMoved = 0;
+  canvas.style.touchAction = 'pan-y';
+  canvas.addEventListener('pointerdown', (e) => { dragX = e.clientX; dragMoved = 0; });
+  addEventListener('pointermove', (e) => {
+    if (dragX == null) return;
+    const dx = e.clientX - dragX; dragX = e.clientX; dragMoved += Math.abs(dx);
+    spinV = dx * 0.012; spin += spinV;
+  }, { passive: true });
+  addEventListener('pointerup', () => { dragX = null; });
+  addEventListener('pointercancel', () => { dragX = null; });
   const ray = new THREE.Raycaster();
   const fire = () => {
     boost = 1; burstT = 0;
@@ -139,6 +160,7 @@ async function start() {
     bg.attributes.position.needsUpdate = true;
   };
   canvas.addEventListener('click', (e) => {
+    if (dragMoved > 8) return;
     const r = canvas.getBoundingClientRect();
     ray.setFromCamera(new THREE.Vector2(((e.clientX - r.left) / r.width) * 2 - 1, -(((e.clientY - r.top) / r.height) * 2 - 1)), camera);
     if (ray.intersectObject(cartMesh).length) fire();
@@ -157,11 +179,18 @@ async function start() {
     const t = (now - t0) / 1000, dt = Math.min(0.05, (now - last) / 1000); last = now;
     ptrS.lerp(ptr, 0.06);
     boost *= 0.94;
+    if (dragX == null) { spinV *= 0.95; spin += spinV; spin *= 0.985; }
     const intro = reduce ? 1 : ease(Math.min(1, t / 1.8));
     // دخول من اليسار بخطوط سرعة، ثم خروج يمينًا مع التمرير
     const drive = (1 - intro) * -9 + scrollK * scrollK * 10 + boost * 0.9;
     cart.position.set(base.x + drive, base.y + Math.sin(t * 1.4) * 0.07 + boost * 0.15, 0);
-    cart.rotation.set(-0.02 + ptrS.y * -0.09 + Math.sin(t * 0.9) * 0.02, ptrS.x * 0.26 + Math.sin(t * 0.6) * 0.05 - (1 - intro) * 0.6, ptrS.x * -0.06 - boost * 0.12);
+    cart.rotation.set(-0.02 + ptrS.y * -0.09 + Math.sin(t * 0.9) * 0.02, ptrS.x * 0.26 + Math.sin(t * 0.6) * 0.05 - (1 - intro) * 0.6 + spin, ptrS.x * -0.06 - boost * 0.12);
+    // لمعات ذهب: الضوء الرئيسي يدور حول العربة فتجري اللمعة على حوافها
+    key.position.set(base.x + Math.cos(t * 0.45) * 6, 5 + Math.sin(t * 0.3) * 1.5, Math.sin(t * 0.45) * 4 + 5);
+    rim.intensity = 50 + Math.sin(t * 1.7) * 12 + boost * 80;
+    halo.position.set(cart.position.x, cart.position.y + 0.1, -1.2);
+    const hs = 6.6 + Math.sin(t * 1.2) * 0.25 + boost * 2.2; halo.scale.set(hs, hs, 1);
+    halo.material.opacity = intro * (0.85 - scrollK * 0.6);
     shadow.position.set(cart.position.x + 0.1, base.y - 0.95, 0.1);
     shadow.material.opacity = 0.8 - Math.abs(drive) * 0.06;
     dome.rotation.y = t * 0.03 + scrollK * 0.8;

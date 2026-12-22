@@ -78,6 +78,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
       <span>${esc(s.name.length > 16 ? s.name.split(' ')[0] : s.name)}</span></button>`).join('');
   const hero = `
 <section class="hero hero3d" id="main-hero" aria-labelledby="hero-title" data-hero data-hero3d>
+  <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
   <canvas class="h3-canvas" data-h3-canvas aria-hidden="true"></canvas>
   <div class="h3-glow" aria-hidden="true"></div>
   <div class="h3-items">${orbit}</div>
@@ -105,6 +106,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
     <button type="button" class="h3-boost" data-h3-boost tabindex="-1">انطلق</button>
     <span>ستايل حياة</span>
   </div>
+  <svg class="curve curve-b" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true"><path d="M0 0Q50 20 100 0V10H0Z"/></svg>
   <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
   <script type="module" src="/js/hero3d.js?v=${ASSET_V.hero3d}"></script>
 </section>`;
@@ -272,6 +274,7 @@ function branchLd(b) {
 // غلاف الصفحات الداخلية: مساحة خضراء بعنوان كبير ونافذة العربة
 export function pageHead({ crumbs = [], title, lead = '', aside = '', kind, item }) {
   return `<section class="p-head">
+    <div class="aur" aria-hidden="true"><i></i><i></i><i></i></div>
     ${CART('ph-mark')}
     <div class="p-head-copy">
       <nav class="crumbs" aria-label="مسار التنقل"><a href="/">الرئيسية</a>${crumbs.map(([h, t]) => `<span>/</span><a href="${h}">${t}</a>`).join('')}</nav>
