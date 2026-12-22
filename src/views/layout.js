@@ -11,7 +11,7 @@ const root = join(dirname(fileURLToPath(import.meta.url)), '..', '..', 'public')
 const version = (file) => {
   try { return createHash('sha1').update(readFileSync(join(root, file))).digest('hex').slice(0, 10); } catch { return '0'; }
 };
-export const ASSET_V = { css: version('css/site.css'), js: version('js/site.js'), sting: version('js/sting.js'), ride: version('js/ride.js'), hero3d: version('js/hero3d.js') };
+export const ASSET_V = { css: version('css/site.css'), js: version('js/site.js'), sting: version('js/sting.js'), ride: version('js/ride.js'), hero3d: version('js/hero3d.js'), style: version('js/style.js') };
 
 const inlineSvg = (file, cls) => readFileSync(join(root, 'img', file), 'utf8').replace('<svg ', `<svg class="${cls}" `).replace(/<style>.*?<\/style>/, '');
 export const LOGO_H = inlineSvg('logo-horizontal.svg', 'logo');

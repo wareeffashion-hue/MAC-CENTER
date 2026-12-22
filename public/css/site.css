@@ -1141,3 +1141,41 @@ html.js .xp-st.on .xp-card { opacity: 1; transform: none; border-color: rgba(255
 
 /* أزرار مغناطيسية */
 .btn, .h3-boost { transition: transform .5s var(--out), color .4s var(--out); }
+
+/* ——— «كل جو وله ستايل»: صفحة الهبوط (لقطة واحدة بالتمرير) ——— */
+.page-style .hdr { display: none; }
+.st-bar { position: fixed; inset: 0 0 auto 0; z-index: 30; display: flex; align-items: center; justify-content: space-between; padding: 16px clamp(16px, 4vw, 48px); pointer-events: none; }
+.st-bar > * { pointer-events: auto; }
+.st-logo img { height: 34px; width: auto; display: block; }
+.st-visit-btn { padding: 12px 18px; font-size: 15px; }
+.kjs { position: relative; height: 1000svh; background: #050807; }
+.st-stage { position: sticky; top: 0; height: 100svh; overflow: hidden; }
+.st-canvas { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.st-intro { position: absolute; inset: 0; z-index: 5; }
+.st-intro-svg { position: absolute; inset: 0; width: 100%; height: 100%; padding: 0; }
+.st-intro-foot { position: absolute; inset: auto 0 6svh; display: flex; flex-direction: column; align-items: center; gap: 14px; }
+.st-plan { font-size: 20px; color: #084832; }
+.st-hint { font-size: 13px; color: rgba(8, 72, 50, .6); letter-spacing: .02em; }
+.st-cap { position: absolute; z-index: 6; inset: auto auto 9svh clamp(20px, 5vw, 64px); margin: 0; color: #F7F4EC; font-size: clamp(34px, 5vw, 64px); font-weight: 300; line-height: 1; opacity: 0; text-shadow: 0 2px 24px rgba(0, 0, 0, .45); }
+.st-cap small { display: block; font-size: 14px; font-weight: 400; color: #FFBA1D; margin-bottom: 10px; letter-spacing: .02em; }
+.st-end { position: absolute; inset: 0; z-index: 8; opacity: 0; pointer-events: none; }
+.st-end-top { position: absolute; inset: 0 0 50%; display: flex; align-items: flex-end; justify-content: center; }
+.st-end-mark { width: min(78vw, 76svh); height: auto; overflow: visible; display: block; }
+.st-end::before { content: ""; position: absolute; inset: 0 0 50%; background: linear-gradient(#F7F4EC 60%, rgba(247, 244, 236, 0)); }
+.st-card { position: absolute; inset: calc(50% + 28px) 0 auto; margin: 0 auto; width: min(560px, 88vw); padding: 26px 26px 22px; background: rgba(247, 244, 236, .94); border-radius: 6px; color: #084832; box-shadow: 0 30px 60px rgba(0, 0, 0, .25); }
+.st-card-k { margin: 0 0 6px; font-size: 13px; color: #0C714F; }
+.st-card-t { margin: 0 0 14px; font-size: 30px; font-weight: 400; }
+.st-hours { margin: 0 0 18px; display: grid; gap: 6px; }
+.st-hours div { display: flex; justify-content: space-between; border-top: 1px solid rgba(8, 72, 50, .14); padding-top: 8px; }
+.st-hours dt, .st-hours dd { margin: 0; font-size: 15px; }
+.st-card-acts { display: flex; align-items: center; gap: 22px; flex-wrap: wrap; }
+.st-card-acts .link-arrow { color: #084832; }
+.st-nogl .kjs { height: auto; }
+.st-nogl .st-stage { position: relative; height: auto; }
+.st-nogl .st-intro { position: relative; height: 100svh; }
+.st-nogl .st-end { position: relative; opacity: 1; height: 100svh; pointer-events: auto; background: #084832; }
+.st-nogl .st-cap, .st-nogl .st-canvas { display: none; }
+@media (max-width: 700px) {
+    .st-visit-btn { padding: 10px 14px; font-size: 14px; }
+  .st-logo img { height: 28px; }
+}
