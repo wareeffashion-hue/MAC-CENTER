@@ -115,7 +115,7 @@ async function start() {
     camera.fov = w < 900 ? 40 : 30;
     camera.updateProjectionMatrix();
     // العربة يسار النص في الشاشات العريضة، وأعلى الوسط في الجوال
-    base = w < 900 ? new THREE.Vector3(0, 2.35, 0) : new THREE.Vector3(-2.35 * Math.min(1.3, camera.aspect / 1.6), 0.25, 0);
+    base = w < 900 ? new THREE.Vector3(0, 2.35, 0) : new THREE.Vector3(-2.6 * Math.min(1.3, camera.aspect / 1.6), 0.25, 0);
     dome.position.set(base.x, base.y - 0.98 - R, -0.6);
     rim.position.set(base.x - 3.5, base.y + 1.5, -3);
   };
@@ -193,7 +193,7 @@ async function start() {
     // مدار الأقسام: بيضاوي مائل حول العربة، والأقرب أكبر وأوضح
     items.forEach((el, i) => {
       const a = t * 0.22 + (i / items.length) * Math.PI * 2;
-      const rx = mobile() ? 1.55 : 2.55;
+      const rx = mobile() ? 1.55 : 2.25;
       proj.set(base.x + Math.cos(a) * rx, base.y + 0.15 + Math.sin(a) * 0.5, Math.sin(a) * 1.7).project(camera);
       const depth = (Math.sin(a) + 1) / 2;
       const x = (proj.x * 0.5 + 0.5) * hero.clientWidth, y = (-proj.y * 0.5 + 0.5) * hero.clientHeight;

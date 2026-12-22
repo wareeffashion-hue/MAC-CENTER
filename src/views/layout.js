@@ -95,7 +95,7 @@ ${intro ? introMarkup(intro) : ''}
   </div>
   <nav class="nav" aria-label="القائمة الرئيسية">${NAV.filter((n) => !n[2]).map(([h, t]) => `<a href="${h}" class="ul">${t}</a>`).join('')}</nav>
   <div class="hdr-end">
-    <a class="hdr-cta ul" href="/subscribe">اشترك في العروض</a>
+    <a class="hdr-cta ul" href="/subscribe">وصّلني العروض</a>
   </div>
 </header>
 <div class="road" aria-hidden="true" data-road><span class="road-cart">${CART()}</span></div>
@@ -116,8 +116,8 @@ ${body}
 </main>
 <footer class="ftr">
   <div class="ftr-top">
-    <p class="ftr-say reveal-lines">عروضك، <span>كما تختارها.</span></p>
-    <a class="link-arrow lg" href="/subscribe"><span>اشترك في العروض عبر واتساب</span><i aria-hidden="true"></i></a>
+    <p class="ftr-say reveal-lines">عرضك.. <span>على مزاجك.</span></p>
+    <a class="link-arrow lg" href="/subscribe"><span>وصّلني العروض على واتساب</span><i aria-hidden="true"></i></a>
   </div>
   <div class="ftr-cols">
     <div>

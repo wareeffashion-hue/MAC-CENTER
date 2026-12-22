@@ -42,13 +42,13 @@ export function plusPage({ site, branches, settings, values = {}, errors = {}, r
     ['ضمان ماك للسعر', `إذا انخفض سعر قطعة اشتريتها خلال ${AR(st.price.days)} أيام نضيف الفرق لرصيدك.`],
     ['المقاس والهدية', `استبدال المقاس خلال ${AR(st.sizeDays)} يومًا، وإيصال هدية بلا سعر يستبدله من تهديه خلال ${AR(st.giftDays)} يومًا.`],
   ];
-  const body = `${pageHead({ crumbs: [['/plus', 'MAC+‎']], title: 'MAC+‎<br>عربة واحدة، كل الأقسام', lead: 'عضوية ماك سنتر المجانية برقم جوالك: وفّر أكثر كلما نوّعت مشترياتك في الزيارة نفسها.', kind: 'mall' })}
+  const body = `${pageHead({ crumbs: [['/plus', 'MAC+‎']], title: 'MAC+‎<br>عربة واحدة، كل الأقسام', lead: 'عضوية مجانية برقم جوالك. كل ما نوّعت أقسامك في نفس الزيارة، وفّرت أكثر.', kind: 'mall' })}
   <section class="plus-lines">
     <div class="plus-lines-copy"><p class="label">خطوط العربة</p><h2>نوّع عربتك<br>يرتفع خصمك</h2><p>العربة في شعار ماك سنتر تجري وخلفها خطوط. عندنا كل خط قسم أضفته لفاتورتك.</p></div>
     <div class="plus-lines-viz">${CART('plus-cart')}${tierLines(st.tiers)}</div>
   </section>
   <section class="plus-perks"><ol>${perks.map(([t, d], i) => `<li><span class="pick-n">${AR_NUM(i + 1)}</span><h3>${t}</h3><p>${esc(d)}</p></li>`).join('')}</ol></section>
-  ${formShell({ title: 'انضم في دقيقة', kind: 'bags', steps: ['اكتب اسمك واختر فرعك', 'اضغط «انضم عبر واتساب»', 'أرسل الرسالة الجاهزة لتصلك بطاقتك'], form })}`;
+  ${formShell({ title: 'انضم في دقيقة', kind: 'bags', steps: ['اسمك وفرعك', 'اضغط «انضم عبر واتساب»', 'أرسل الرسالة، وبطاقتك توصلك'], form })}`;
   return layout({ title: 'عضوية MAC+‎', description: 'عضوية ماك سنتر المجانية: خطوط العربة، محفظة الرصيد، ادعُ صديقًا، الحجز والاستلام، وضمان السعر.', path: '/plus', site, branches, body, bodyClass: 'page-plus' });
 }
 
@@ -117,7 +117,7 @@ export function reservePage({ site, branches, sections, look, values = {}, error
     <button class="btn btn-block" type="submit"><span>أرسل الطلب</span><i aria-hidden="true"></i></button>
   </form>`;
   return layout({ title: 'احجز واستلم', description: 'احجز قطعة أو مقاسًا في فرعك، أو اطلبها جاهزة للاستلام، أو اسألنا عن منتج غير متوفر ونبلغك عند وصوله.', path: '/reserve', site, branches, bodyClass: 'page-form',
-    body: formShell({ title: 'قطعتك<br>محجوزة لك', kind: 'bags', steps: ['اختر نوع الطلب والفرع', 'صف القطعة والمقاس', 'يصلك التأكيد على واتساب'], form }) });
+    body: formShell({ title: 'قطعتك<br>محجوزة باسمك', kind: 'bags', steps: ['نوع الطلب والفرع', 'وش القطعة ومقاسها؟', 'التأكيد يوصلك على واتساب'], form }) });
 }
 export const KIND_NOTE = (st) => ({
   reserve: `نتأكد من توفرها ونحجزها لك ${st.holdHours} ساعات من وقت التأكيد.`,
@@ -155,7 +155,7 @@ export function occasionPage({ site, branches, looks, filters, sections }) {
       </div>
     </article>`;
   };
-  const body = `${pageHead({ crumbs: [['/occasion', 'عندك مناسبة؟']], title: 'عندك مناسبة؟', lead: 'اختر المناسبة ولمن تتسوق وميزانيتك، ونرتب لك إطلالة كاملة من أقسام ماك سنتر تحجزها وتجربها في الفرع.' })}
+  const body = `${pageHead({ crumbs: [['/occasion', 'عندك مناسبة؟']], title: 'عندك مناسبة؟', lead: 'قل لنا المناسبة، لمين، وكم ميزانيتك. ونرتب لك لوك كامل تحجزه وتجربه في الفرع.' })}
   <section class="occ-wiz">
     <form class="occ-form" method="get" action="/occasion">
       <fieldset><legend>المناسبة</legend>${seg('o', { '': 'الكل', ...OCCASIONS }, filters.occasion || '')}</fieldset>

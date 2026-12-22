@@ -64,10 +64,11 @@ function occasionHero() {
 </section>`;
 }
 
+const toAr = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
 const rail = (stunt) => `<div class="ride-rail" data-ride="${stunt}" aria-hidden="true"></div>`;
 
 export function homePage({ site, branches, sections, offers, faqs, reviews, intro, occasionPreview }) {
-  const title = (site.heroTitle || 'اختيارات العائلة في وجهة واحدة').split(' ');
+  const title = (site.heroTitle || 'كل مشاويرك في عربة وحدة').split(' ');
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
@@ -81,9 +82,9 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   <div class="h3-glow" aria-hidden="true"></div>
   <div class="h3-items">${orbit}</div>
   <div class="h3-meta h3-meta-top" aria-hidden="true">
-    <span><small>المتجر</small>ماك سنتر · المدينة المنورة</span>
-    <span><small>تحت سقف واحد</small>${AR_NUM(sections.length)} أقسام · ${AR_NUM(branches.length)} فروع</span>
-    <span><small>التوصيل</small>لكل المملكة خلال ٤٨–٧٢ ساعة</span>
+    <span><small>من</small>المدينة المنورة</span>
+    <span><small>تحت سقف واحد</small>${toAr(sections.length)} أقسام · ${toAr(branches.length)} فروع</span>
+    <span><small>التوصيل</small>لكل المملكة · ٤٨–٧٢ ساعة</span>
   </div>
   <div class="hero-grid">
     <div class="hero-copy">
@@ -93,14 +94,14 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
       </h1>
       <p class="hero-lead">${esc(site.heroText || '')}</p>
       <div class="hero-ctas">
-        <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
-        ${linkArrow('#services', 'خدماتنا')}
+        <a class="btn btn-gold" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
+        ${linkArrow('#services', 'وش نقدر نسوي لك؟')}
       </div>
     </div>
     ${engine(sections)}
   </div>
   <div class="h3-meta h3-meta-bottom" aria-hidden="true">
-    <span>حرّك المؤشر · اضغط العربة</span>
+    <span>حرّك الماوس.. واضغط العربة</span>
     <button type="button" class="h3-boost" data-h3-boost tabindex="-1">انطلق</button>
     <span>ستايل حياة</span>
   </div>
@@ -119,7 +120,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 <section class="depts" id="departments" aria-labelledby="dept-title" data-hscroll>
   <div class="depts-sticky">
     <div class="depts-head">
-      ${head(1, '<span id="dept-title">الأقسام</span>', 'ست وجهات تحت سقف واحد. اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.')}
+      ${head(1, '<span id="dept-title">الأقسام</span>', 'ستة أقسام، ومشوار واحد. اختر قسمك وكلّم الفرع على طول.')}
       <div class="depts-progress" aria-hidden="true"><i data-hprogress></i></div>
     </div>
     <div class="dept-ribbon" data-ribbon aria-hidden="true"><div class="dept-ribbon-in">${Array.from({ length: 2 }, () => sections.map((s) => `<span>${esc(s.name)}</span><i>${CART('rb-cart')}</i>`).join('')).join('')}</div></div>
@@ -146,15 +147,15 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   ${head(2, '<span id="offers-title">العروض</span>')}
   ${offers.length ? `<div class="offer-list">${offers.slice(0, 4).map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>${offers.length > 4 ? linkArrow('/offers', 'كل العروض') : ''}` : `
   <div class="offers-empty">
-    <p class="big-quote reveal-lines">العروض الجديدة تصل أولًا <span>لمن اختارها.</span></p>
-    <p>اختر الفروع والأقسام التي تهمك، ويصلك العرض على واتساب فور إطلاقه. يمكنك الإيقاف في أي وقت.</p>
-    <a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
+    <p class="big-quote reveal-lines">أول من يدري بالعرض؟ <span>أنت.</span></p>
+    <p>اختر فروعك وأقسامك، ويوصلك العرض على واتساب أول ما ينزل. وتقدر توقفه متى ما بغيت.</p>
+    <a class="btn" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
   </div>`}
 </section>`;
 
   const branchesHtml = `
 <section class="branches-s" id="branches" aria-labelledby="branches-title" data-branch-list>
-  ${head(3, '<span id="branches-title">الفروع</span>', 'اختر الفرع لتعرف موقعه ودوامه وأقسامه، وتواصل مع خدمة العملاء مباشرة.')}
+  ${head(3, '<span id="branches-title">الفروع</span>', 'الموقع، الدوام، والواتساب.. كل فرع وتفاصيله هنا.')}
   <div class="b-list">
     ${branches.map((b, i) => {
       const wk = weekTable(b);
@@ -186,14 +187,14 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 
   const reviewsHtml = reviews.length ? `
 <section class="reviews-s" aria-labelledby="rev-title">
-  ${head(4, '<span id="rev-title">من تجارب عملائنا</span>', 'تجارب مختارة من Google بنصها الأصلي.')}
+  ${head(4, '<span id="rev-title">وش قالوا عنّا</span>', 'من Google، بكلامهم.')}
   <div class="rev-row">${reviews.slice(0, 3).map((r) => `<figure class="rev reveal"><blockquote>«${esc(r.text)}»</blockquote>
     <figcaption>${esc(r.author || 'عميل')} · ${esc(r.branch)} · ${'★'.repeat(r.rating)} · ${esc(formatDate(r.review_time))} · Google</figcaption></figure>`).join('')}</div>
 </section>` : '';
 
   const faqHtml = `
 <section class="faq-s" id="faq" aria-labelledby="faq-title">
-  ${head(reviews.length ? 5 : 4, '<span id="faq-title">أسئلة متكررة</span>')}
+  ${head(reviews.length ? 5 : 4, '<span id="faq-title">أسئلتكم</span>')}
   <div class="faq-list">${faqs.map((f) => `<details class="qa"><summary><span>${esc(f.question)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${esc(f.answer)}</p></div></details>`).join('')}</div>
 </section>`;
 
@@ -222,7 +223,7 @@ function sectionSheet(s, branches) {
       <h2 id="sheet-${esc(s.slug)}">${esc(s.name)}</h2>
       <p class="sheet-tag">${esc(s.tagline)}</p>
       <p>${esc(s.description)}</p>
-      <p class="label">استفسر من الفرع</p>
+      <p class="label">اسأل الفرع</p>
       <ul class="sheet-list">
         ${branches.filter((b) => s.branchIds.includes(b.id)).map((b) => `<li><span><b>${esc(b.name)}</b>${status(b)}</span>
           <a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b, { section: s })))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب</span><i aria-hidden="true"></i></a></li>`).join('')}
@@ -238,7 +239,7 @@ function offerRow(o, i, branches, sections) {
     <span class="o-n">${AR_NUM(i + 1)}</span>
     <span class="o-win">${win(o, kind)}</span>
     <span class="o-body"><b>${esc(o.title)}</b><span>${esc(o.summary || '')}</span></span>
-    <span class="o-meta">${o.discount ? `<em>${esc(o.discount)}</em>` : ''}<span>${esc(bn.join(' · '))}</span><span>حتى ${esc(formatDate(o.ends_at))}</span></span>
+    <span class="o-meta">${o.discount ? `<em>${esc(o.discount)}</em>` : ''}<span>${esc(bn.join(' · '))}</span><span>لين ${esc(formatDate(o.ends_at))}</span></span>
   </a>`;
 }
 
@@ -292,7 +293,7 @@ function liveRing(b) {
   if (!at) return '';
   return `<div class="live-ring ${s.open ? 'is-open' : 'is-closed'}" data-live-ring data-at="${esc(at)}" data-open="${s.open ? 1 : 0}" aria-hidden="true">
     <svg viewBox="0 0 120 120"><circle class="lr-bg" cx="60" cy="60" r="52"/><circle class="lr-fg" cx="60" cy="60" r="52" pathLength="1"/>${Array.from({ length: 12 }, (_, i) => `<line x1="60" y1="4" x2="60" y2="${i % 3 ? 9 : 13}" transform="rotate(${i * 30} 60 60)"/>`).join('')}</svg>
-    <span class="lr-t"><small>${s.open ? 'باقي على الإغلاق' : 'يفتح بعد'}</small><b data-lr-left>—</b></span>
+    <span class="lr-t"><small>${s.open ? 'نسكّر بعد' : 'نفتح بعد'}</small><b data-lr-left>—</b></span>
   </div>`;
 }
 
@@ -341,7 +342,7 @@ ${contactDialog(branches)}`;
 // ———————————————————— العروض ————————————————————
 
 export function offersPage({ site, branches, sections, offers }) {
-  const body = `${pageHead({ title: 'العروض', lead: 'العروض السارية في فروع ماك سنتر ومجمع عادل الدولي.' })}
+  const body = `${pageHead({ title: 'العروض', lead: 'كل العروض الشغّالة الحين، في كل فروعنا.' })}
   <section class="offers-s">
     ${offers.length ? `<div class="offer-list">${offers.map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>` : `<div class="offers-empty"><p class="big-quote">لا توجد عروض سارية الآن. <span>العرض القادم يصل لمشتركينا أولًا.</span></p><a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a></div>`}
   </section>${contactDialog(branches)}`;
@@ -418,7 +419,7 @@ export function subscribePage({ site, branches, sections, values = {}, errors = 
     <p class="muted small">لا يكتمل الاشتراك إلا بعد وصول رسالتك. ولإيقافه في أي وقت أرسل «إيقاف».</p>
   </form>`;
   return layout({ title: 'الاشتراك في العروض', path: '/subscribe', site, branches, bodyClass: 'page-form',
-    body: formShell({ title: 'اختر ما يهمك<br>ودع العروض تصلك', kind: 'dress', steps: ['اختر الفروع والأقسام', 'اضغط «متابعة إلى واتساب»', 'أرسل الرسالة الجاهزة بنفسك'], form }) });
+    body: formShell({ title: 'اختر اللي يهمك<br>والعرض يجيك', kind: 'dress', steps: ['فروعك وأقسامك', 'اضغط «متابعة إلى واتساب»', 'أرسل الرسالة الجاهزة، وخلاص'], form }) });
 }
 
 function statusVisual() {
@@ -482,7 +483,7 @@ export function feedbackPage({ site, branches, sections, values = {}, errors = {
   </form>`;
   const extra = `<div class="g-note"><p>يمكنك أيضًا مشاركة تجربتك علنًا على Google، أيًا كانت.</p><div class="row-links">${branches.map((b) => linkArrow(esc(b.google_review_url || b.maps_url), esc(b.short_name), `target="_blank" rel="noopener" data-track="google_review_click" data-branch="${b.id}"`)).join('')}</div></div>`;
   return layout({ title: 'الملاحظات والشكاوى', path: '/feedback', site, branches, bodyClass: 'page-form',
-    body: formShell({ title: 'رأيك يصنع<br>تجربة أفضل', lead: 'تحصل على رقم متابعة فور الإرسال، وإذا تركت رقمك يتواصل معك موظف الفرع المختص.', kind: 'home', form, extra }) });
+    body: formShell({ title: 'قول اللي<br>في خاطرك', lead: 'يوصلك رقم متابعة على طول. ولو تركت رقمك، يكلمك موظف الفرع.', kind: 'home', form, extra }) });
 }
 
 export function feedbackDonePage({ site, branches, ticket, result }) {
