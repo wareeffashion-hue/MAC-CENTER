@@ -65,7 +65,7 @@ export function giftShopPage({ site, branches, settings: st, values = {}, errors
     <button class="btn btn-gold btn-block" type="submit"><span>ادفع <b data-g-pay>${esc(num(custom ? values.customAmount || 0 : amount))}</b> ريال</span><i aria-hidden="true"></i></button>
     <p class="muted small">الدفع عبر صفحة آمنة: مدى، فيزا، ماستركارد، Apple Pay.</p>
   </form>` : `<div class="looks-empty"><h2>القسائم الإلكترونية قريبًا</h2><p>يمكنك شراء قسيمة إهداء من أي فرع الآن.</p></div>`;
-  const body = `${pageHead({ crumbs: [['/gift-cards', 'قسائم الإهداء']], title: 'هدية تختار<br>كل ما تحب', lead: 'قسيمة إهداء إلكترونية من ماك سنتر تصل بواتساب في لحظتها أو في موعد المناسبة، وتُستخدم في جميع الفروع وعلى دفعات.' })}
+  const body = `${pageHead({ crumbs: [['/gift-cards', 'قسائم الإهداء']], title: 'هدية يختار فيها<br>اللي يحبه', lead: 'قسيمة إهداء إلكترونية من ماك سنتر توصل على واتساب في لحظتها أو في يوم المناسبة، وتنصرف في كل الفروع وعلى دفعات.' })}
   <section class="gshop">
     <div class="gshop-preview">${giftFace({ design, amount: custom ? values.customAmount : amount, sender: values.senderName, recipient: values.recipientName, message: values.message, live: true })}
       <ul class="gshop-points"><li>تُستخدم في كل الأقسام وكل الفروع</li><li>على دفعات حتى نفاد الرصيد</li><li>تُضاف إلى Apple Wallet</li></ul></div>
