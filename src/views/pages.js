@@ -1,7 +1,7 @@
 import { esc } from '../http.js';
 import { config } from '../config.js';
 import { layout, CART, AR_NUM } from './layout.js';
-import { arch, engine } from './art.js';
+import { arch, engine, CART_LINE } from './art.js';
 import { weekTable, openingHoursSpec } from '../lib/hours.js';
 import { formatDate, isoToRiyadhLocal } from '../lib/time.js';
 import { SERVICE_LABELS, CONSENT_TEXT, waLink, inquiryText } from '../modules/catalog.js';
@@ -65,28 +65,55 @@ function occasionHero() {
 
 const rail = (stunt) => `<div class="ride-rail" data-ride="${stunt}" aria-hidden="true"></div>`;
 
+const AR = (n) => String(n).replace(/\d/g, (d) => '٠١٢٣٤٥٦٧٨٩'[d]);
+const DEPT_IMG = {
+  'family-fashion': '/img/art/dept-family-fashion.webp', 'occasion-dresses': '/img/art/dept-occasion-dresses.webp',
+  'shoes-bags': '/img/art/dept-shoes-bags.webp', furnishings: '/img/art/dept-furnishings.webp',
+  toys: '/img/art/dept-toys.webp', stationery: '/img/art/dept-stationery.webp',
+};
+
 export function homePage({ site, branches, sections, offers, faqs, reviews, intro, occasionPreview }) {
-  const title = (site.heroTitle || 'اختيارات العائلة في وجهة واحدة').split(' ');
+  const title = (site.heroTitle || 'ستايل العيلة كلها.. في مكان واحد').split(' ');
   const cut = Math.max(1, Math.floor(title.length / 2)) - 1;
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
+  // «ستايل حياة»: صورة بطل استوديو بالزمردي، وكلمة ضخمة رفيعة تمر فوقها، والعربة خط ذهبي يصعد المنحنى
   const hero = `
-<section class="hero" id="main-hero" aria-labelledby="hero-title" data-hero>
-  <div class="hero-grid">
-    <div class="hero-copy">
-      <h1 id="hero-title" class="hero-title">
-        <span class="ln"><span>${esc(title.slice(0, cut + 1).join(' '))}</span></span>
-        <span class="ln light"><span>${esc(title.slice(cut + 1).join(' '))}</span></span>
-      </h1>
-      <p class="hero-lead">${esc(site.heroText || '')}</p>
-      <div class="hero-ctas">
-        <a class="btn btn-gold" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
-        ${linkArrow('#branches', 'اكتشف الفروع')}
-      </div>
-    </div>
-    ${engine(sections)}
+<section class="hero art-hero" id="main-hero" aria-labelledby="hero-title" data-hero data-art-hero>
+  <picture class="ah-img" aria-hidden="true">
+    <source media="(max-width: 760px)" srcset="/img/art/hero-m.webp">
+    <img src="/img/art/hero-d-1400.webp" srcset="/img/art/hero-d-1400.webp 1400w, /img/art/hero-d.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+  </picture>
+  <div class="ah-veil" aria-hidden="true"></div>
+  <div class="ah-meta" aria-hidden="true">
+    <span><small>من</small>المدينة المنورة</span>
+    <span><small>تحت سقف واحد</small>${AR(sections.length)} أقسام · ${AR(branches.length)} فروع</span>
+    <span><small>التوصيل لكل المملكة</small>خلال ٤٨ إلى ٧٢ ساعة</span>
   </div>
-  <a class="scroll-cue" href="#about" aria-label="تابع إلى الأسفل"><span></span></a>
+  <h1 id="hero-title" class="ah-title">
+    <span class="sr">ماك سنتر: </span>
+    <span class="ah-word" data-ah-word>ستـــايل</span>
+    <span class="ah-sel"><span>حياة</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
+  </h1>
+  <div class="ah-copy">
+    <p class="ah-k">${esc(site.heroTitle || 'ستايل العيلة كلها.. في مكان واحد')}</p>
+    <p class="ah-lead">${esc(site.heroText || '')}</p>
+    <div class="hero-ctas">
+      <a class="btn btn-gold" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
+      ${linkArrow('#branches', 'شوف الفروع')}
+    </div>
+  </div>
+  <div class="ah-glass" aria-hidden="true">
+    <div><b>${AR(sections.length)}</b><span>أقسام للعيلة</span></div>
+    <div><b>${AR(branches.length)}</b><span>فروع في المدينة</span></div>
+    <div><b>٢٤</b><span>دفعة مع تابي وتمارا</span></div>
+  </div>
+  <svg class="ah-ride" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
+    <defs><linearGradient id="ah-trail" x1="0" x2="1"><stop offset="0" stop-color="#FFBA1D" stop-opacity="0"/><stop offset="1" stop-color="#FFBA1D"/></linearGradient></defs>
+    <path class="ah-curve" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-curve/>
+    <path class="ah-trail" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-trail/>
+  </svg>
+  <svg class="ah-cart" viewBox="380 870 450 300" aria-hidden="true" data-ah-cart><path d="${CART_LINE}"/><circle cx="633.8" cy="1125.7" r="22.2"/><circle cx="704.5" cy="1125.7" r="22.2"/><path d="M405.9 967h72M428 1022h72M414 1076h76"/></svg>
 </section>`;
 
   const about = `
@@ -97,26 +124,29 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 </section>`;
 
   const departments = `
-<section class="depts" id="departments" aria-labelledby="dept-title" data-hscroll>
-  <div class="depts-sticky">
-    <div class="depts-head">
-      ${head(1, '<span id="dept-title">الأقسام</span>', 'ست وجهات تحت سقف واحد. اختر القسم لتعرف الفروع المتاح فيها وتسأل مباشرة.')}
-      <div class="depts-progress" aria-hidden="true"><i data-hprogress></i></div>
-    </div>
-    <div class="depts-track" data-htrack>
-      ${sections.map((s, i) => {
-        const av = branches.filter((b) => s.branchIds.includes(b.id));
-        return `<article class="dept" id="sec-${esc(s.slug)}">
-          <button class="dept-win" type="button" data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}: التفاصيل والاستفسار">${win(s, s.art, { draw: true })}</button>
-          <div class="dept-body">
-            <span class="dept-n">${AR_NUM(i + 1)}</span>
-            <h3>${esc(s.name)}</h3>
-            <p>${esc(s.tagline)}</p>
-            <p class="dept-meta">${av.length === branches.length ? 'في جميع الفروع' : av.map((b) => esc(b.short_name)).join(' · ')}</p>
-          </div>
-        </article>`;
-      }).join('')}
-    </div>
+<section class="depts art-depts" id="departments" aria-labelledby="dept-title">
+  <div class="ad-head">
+    <p class="ad-k">الأقسام</p>
+    <h2 id="dept-title" class="ad-title">ستة أقسام.. <span>ومشوار واحد</span></h2>
+    <p class="ad-sub">اختر القسم، شوف وين يتوفر، واسأل الفرع على طول.</p>
+  </div>
+  <div class="ad-grid">
+    ${sections.map((s, i) => {
+      const av = branches.filter((b) => s.branchIds.includes(b.id));
+      const img = DEPT_IMG[s.slug];
+      return `<article class="ad-card" id="sec-${esc(s.slug)}" style="--i:${i}">
+        <button class="ad-btn" type="button" data-open-section="${esc(s.slug)}" data-cursor="اكتشف" aria-label="${esc(s.name)}: التفاصيل والاستفسار">
+          <span class="ad-media">${img ? `<img src="${img}" alt="" width="900" height="1125" loading="lazy" decoding="async">` : win(s, s.art, { draw: true })}</span>
+          <span class="ad-n" aria-hidden="true">${String(i + 1).padStart(2, '0')}</span>
+          <span class="ad-body">
+            <span class="ad-name">${esc(s.name)}</span>
+            <span class="ad-tag">${esc(s.tagline)}</span>
+            <span class="ad-meta">${av.length === branches.length ? 'في كل الفروع' : av.map((b) => esc(b.short_name)).join(' · ')}</span>
+          </span>
+          <span class="ad-go" aria-hidden="true"></span>
+        </button>
+      </article>`;
+    }).join('')}
   </div>
   ${sections.map((s) => sectionSheet(s, branches)).join('')}
 </section>`;
@@ -126,15 +156,15 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   ${head(2, '<span id="offers-title">العروض</span>')}
   ${offers.length ? `<div class="offer-list">${offers.slice(0, 4).map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>${offers.length > 4 ? linkArrow('/offers', 'كل العروض') : ''}` : `
   <div class="offers-empty">
-    <p class="big-quote reveal-lines">العروض الجديدة تصل أولًا <span>لمن اختارها.</span></p>
-    <p>اختر الفروع والأقسام التي تهمك، ويصلك العرض على واتساب فور إطلاقه. يمكنك الإيقاف في أي وقت.</p>
-    <a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a>
+    <p class="big-quote reveal-lines">العروض توصلك <span>أول بأول.</span></p>
+    <p>اختر فروعك وأقسامك، ويجيك العرض على واتساب أول ما ينزل. وتقدر توقفه متى ما بغيت.</p>
+    <a class="btn" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
   </div>`}
 </section>`;
 
   const branchesHtml = `
 <section class="branches-s" id="branches" aria-labelledby="branches-title" data-branch-list>
-  ${head(3, '<span id="branches-title">الفروع</span>', 'اختر الفرع لتعرف موقعه ودوامه وأقسامه، وتواصل مع خدمة العملاء مباشرة.')}
+  ${head(3, '<span id="branches-title">الفروع</span>', 'موقع كل فرع ودوامه وأقسامه، وتواصل معه مباشرة.')}
   <div class="b-list">
     ${branches.map((b, i) => {
       const wk = weekTable(b);
@@ -163,30 +193,30 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
 </section>`;
 
   const services = [
-    ['التوصيل', 'اختياراتك تصلك إلى جميع مناطق المملكة. توضّح خدمة العملاء الرسوم والمدة عند الطلب.'],
-    ['الطلب عبر واتساب', 'تواصل مع واتساب الفرع مباشرة برسالة جاهزة تذكر الفرع والقسم أو العرض.'],
-    ['خيارات الدفع', 'تابي وتمارا في الفروع المعتمدة، وفق شروط الأهلية الحالية لدى مقدم الخدمة.'],
-    ['رأيك يهمنا', 'أرسل ملاحظة أو شكوى واحصل على رقم متابعة، ويتواصل معك موظف الفرع المختص.'],
+    ['نوصّلك لين بابك', 'لكل مناطق المملكة خلال ٤٨ إلى ٧٢ ساعة، والرسوم تتوضّح لك عند الطلب.'],
+    ['اطلب على واتساب', 'رسالة جاهزة تروح للفرع مباشرة، فيها القسم أو العرض اللي يهمك.'],
+    ['قسّمها على راحتك', 'تابي وتمارا حتى ٢٤ دفعة في الفروع المعتمدة، حسب شروط الأهلية.'],
+    ['صوتك يوصل', 'أرسل ملاحظتك وخذ رقم متابعة، ويتواصل معك موظف الفرع.'],
   ];
   const servicesHtml = `
 <section class="services-s" id="services" aria-labelledby="services-title">
-  ${head(4, '<span id="services-title">خدمة العملاء</span>')}
+  ${head(4, '<span id="services-title">خدماتنا</span>')}
   <div class="svc">
     ${services.map(([t, d], i) => `<div class="svc-i reveal" style="--i:${i}"><span class="svc-n">${AR_NUM(i + 1)}</span><h3>${t}</h3><p>${d}</p></div>`).join('')}
   </div>
-  <div class="svc-cta">${linkArrow('/feedback', 'أرسل ملاحظة')}</div>
+  <div class="svc-cta">${linkArrow('/feedback', 'أرسل ملاحظتك')}</div>
 </section>`;
 
   const reviewsHtml = reviews.length ? `
 <section class="reviews-s" aria-labelledby="rev-title">
-  ${head(5, '<span id="rev-title">من تجارب عملائنا</span>', 'تجارب مختارة من Google بنصها الأصلي.')}
+  ${head(5, '<span id="rev-title">قالوا عنّا</span>', 'تقييمات من Google بنصّها.')}
   <div class="rev-row">${reviews.slice(0, 3).map((r) => `<figure class="rev reveal"><blockquote>«${esc(r.text)}»</blockquote>
     <figcaption>${esc(r.author || 'عميل')} · ${esc(r.branch)} · ${'★'.repeat(r.rating)} · ${esc(formatDate(r.review_time))} · Google</figcaption></figure>`).join('')}</div>
 </section>` : '';
 
   const faqHtml = `
 <section class="faq-s" id="faq" aria-labelledby="faq-title">
-  ${head(reviews.length ? 6 : 5, '<span id="faq-title">أسئلة متكررة</span>')}
+  ${head(reviews.length ? 6 : 5, '<span id="faq-title">عندك سؤال؟</span>')}
   <div class="faq-list">${faqs.map((f) => `<details class="qa"><summary><span>${esc(f.question)}</span><i aria-hidden="true"></i></summary><div class="qa-a"><p>${esc(f.answer)}</p></div></details>`).join('')}</div>
 </section>`;
 
@@ -199,11 +229,11 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   };
 
   return layout({
-    path: '/', site, branches, jsonLd, intro: { autoplay: intro, sections },
+    path: '/', site, branches, jsonLd, intro: { autoplay: false, sections },
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
-    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + rail('hill') + about + rail('loop') + departments + rail('jump') + offersHtml + rail('wheelie')
-      + branchesHtml + rail('spin') + servicesHtml + reviewsHtml + faqHtml + rail('brake') + contactDialog(branches),
-    bodyClass: 'home',
+    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + about + departments + offersHtml
+      + branchesHtml + servicesHtml + reviewsHtml + faqHtml + contactDialog(branches),
+    bodyClass: 'home art',
   });
 }
 
@@ -215,7 +245,7 @@ function sectionSheet(s, branches) {
       <h2 id="sheet-${esc(s.slug)}">${esc(s.name)}</h2>
       <p class="sheet-tag">${esc(s.tagline)}</p>
       <p>${esc(s.description)}</p>
-      <p class="label">استفسر من الفرع</p>
+      <p class="label">اسأل الفرع</p>
       <ul class="sheet-list">
         ${branches.filter((b) => s.branchIds.includes(b.id)).map((b) => `<li><span><b>${esc(b.name)}</b>${status(b)}</span>
           <a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b, { section: s })))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب</span><i aria-hidden="true"></i></a></li>`).join('')}
@@ -239,7 +269,7 @@ export function contactDialog(branches) {
   return `<dialog class="sheet sheet-sm" id="contact" aria-labelledby="contact-title">
     <form method="dialog" class="sheet-x"><button aria-label="إغلاق"><span>إغلاق</span><i aria-hidden="true"></i></button></form>
     <div class="sheet-body">
-      <h2 id="contact-title">تواصل مع الفرع</h2>
+      <h2 id="contact-title">كلّم الفرع</h2>
       <ul class="sheet-list">
         ${branches.map((b) => `<li><span><b>${esc(b.name)}</b>${status(b)}</span>
           <span class="sheet-acts"><a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b)))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب</span><i aria-hidden="true"></i></a>
@@ -321,7 +351,7 @@ ${contactDialog(branches)}`;
 // ———————————————————— العروض ————————————————————
 
 export function offersPage({ site, branches, sections, offers }) {
-  const body = `${pageHead({ title: 'العروض', lead: 'العروض السارية في فروع ماك سنتر ومجمع عادل الدولي.' })}
+  const body = `${pageHead({ title: 'العروض', lead: 'كل العروض السارية في ماك سنتر ومجمع عادل الدولي.' })}
   <section class="offers-s">
     ${offers.length ? `<div class="offer-list">${offers.map((o, i) => offerRow(o, i, branches, sections)).join('')}</div>` : `<div class="offers-empty"><p class="big-quote">لا توجد عروض سارية الآن. <span>العرض القادم يصل لمشتركينا أولًا.</span></p><a class="btn" href="/subscribe"><span>اشترك في العروض</span><i aria-hidden="true"></i></a></div>`}
   </section>${contactDialog(branches)}`;
@@ -498,7 +528,7 @@ export function trackPage({ site, branches, t, key, verified, error }) {
 // ———————————————————— صفحات ثابتة ————————————————————
 
 export function privacyPage({ site, branches }) {
-  const body = `${pageHead({ title: 'سياسة الخصوصية', lead: 'كيف نتعامل مع بياناتك.' })}
+  const body = `${pageHead({ title: 'سياسة الخصوصية', lead: 'كيف نحافظ على بياناتك.' })}
   <section class="sheetwrap prose">
   <p class="notice">نموذج أولي يحتاج مراجعة قانونية واعتماد الإدارة قبل النشر، بما يلائم نظام حماية البيانات الشخصية في المملكة.</p>
   <h2>الجهة المسؤولة</h2><p>ماك سنتر ومجمع عادل الدولي بالمدينة المنورة. للتواصل بشأن بياناتك: ${branches.map((b) => `${esc(b.name)} <a class="ul" href="tel:${esc(b.phone)}" dir="ltr">${esc(b.phone)}</a>`).join('، ')}.</p>

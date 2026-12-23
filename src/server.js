@@ -6,7 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { config } from './config.js';
 import { openDb } from './db.js';
 import { Router, HttpError, sendHtml, sendJson, serveStatic, securityHeaders, esc } from './http.js';
-import { seedCatalog } from './modules/catalog.js';
+import { seedCatalog, refreshCopy } from './modules/catalog.js';
 import { ensureAdmin } from './modules/users.js';
 import { publicRoutes } from './routes/public.js';
 import { apiRoutes } from './routes/api.js';
@@ -75,6 +75,7 @@ export function createApp(db) {
 if (process.argv[1] && fileURLToPath(import.meta.url) === process.argv[1]) {
   const db = openDb();
   seedCatalog(db);
+  refreshCopy(db);
   const made = ensureAdmin(db, config.admin.email, config.admin.password, process.env.ADMIN_RESET === '1');
   if (made === 'reset') console.log(`أعيد تعيين كلمة مرور المدير ${config.admin.email}. احذف ADMIN_RESET بعد الدخول`);
   else if (made) console.log(`أنشئ حساب المدير ${config.admin.email}`);

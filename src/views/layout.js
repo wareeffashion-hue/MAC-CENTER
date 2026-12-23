@@ -94,14 +94,14 @@ ${intro ? introMarkup(intro) : ''}
   </div>
   <nav class="nav" aria-label="القائمة الرئيسية">${NAV.filter((n) => !n[2]).map(([h, t]) => `<a href="${h}" class="ul">${t}</a>`).join('')}</nav>
   <div class="hdr-end">
-    <a class="hdr-cta ul" href="/subscribe">اشترك في العروض</a>
+    <a class="hdr-cta ul" href="/subscribe">وصّلني العروض</a>
   </div>
 </header>
 <div class="road" aria-hidden="true" data-road><span class="road-cart">${CART()}</span></div>
 <div class="menu" id="menu" hidden data-menu-panel role="dialog" aria-modal="true" aria-label="القائمة">
   <div class="menu-in">
     <nav class="menu-nav" aria-label="القائمة">
-      ${[...NAV, ['/subscribe', 'الاشتراك في العروض']].map(([h, t], i) => `<a href="${h}" style="--i:${i}"><span class="menu-n">${AR_NUM(i + 1)}</span><span class="menu-t">${t}</span></a>`).join('')}
+      ${[...NAV, ['/subscribe', 'وصّلني العروض']].map(([h, t], i) => `<a href="${h}" style="--i:${i}"><span class="menu-n">${AR_NUM(i + 1)}</span><span class="menu-t">${t}</span></a>`).join('')}
     </nav>
     <div class="menu-side">
       <p class="label">الفروع</p>
@@ -115,8 +115,8 @@ ${body}
 </main>
 <footer class="ftr">
   <div class="ftr-top">
-    <p class="ftr-say reveal-lines">عروضك، <span>كما تختارها.</span></p>
-    <a class="link-arrow lg" href="/subscribe"><span>اشترك في العروض عبر واتساب</span><i aria-hidden="true"></i></a>
+    <p class="ftr-say reveal-lines">عروضك.. <span>على ذوقك.</span></p>
+    <a class="link-arrow lg" href="/subscribe"><span>وصّلني العروض على واتساب</span><i aria-hidden="true"></i></a>
   </div>
   <div class="ftr-cols">
     <div>
@@ -124,12 +124,12 @@ ${body}
       <ul>${branches.map((b) => `<li><a class="ul" href="/branches/${esc(b.slug)}">${esc(b.name)}</a><a class="num" href="tel:${esc(b.phone)}" data-track="call_click" data-branch="${b.id}" dir="ltr">${esc(b.phone)}</a></li>`).join('')}</ul>
     </div>
     <div>
-      <p class="label">الموقع</p>
-      <ul><li><a class="ul" href="/offers">العروض الحالية</a></li><li><a class="ul" href="/subscribe">الاشتراك بالعروض</a></li><li><a class="ul" href="/plus">عضوية MAC+‎</a></li><li><a class="ul" href="/occasion">عندك مناسبة؟</a></li><li><a class="ul" href="/reserve">احجز واستلم</a></li><li><a class="ul" href="/gift-cards">قسائم الإهداء</a></li><li><a class="ul" href="/feedback">الملاحظات والشكاوى</a></li><li><a class="ul" href="/privacy">سياسة الخصوصية</a></li></ul>
+      <p class="label">تصفّح</p>
+      <ul><li><a class="ul" href="/offers">العروض الحالية</a></li><li><a class="ul" href="/subscribe">اشترك في العروض</a></li><li><a class="ul" href="/plus">عضوية MAC+‎</a></li><li><a class="ul" href="/occasion">عندك مناسبة؟</a></li><li><a class="ul" href="/reserve">احجز واستلم</a></li><li><a class="ul" href="/gift-cards">قسائم الإهداء</a></li><li><a class="ul" href="/feedback">ملاحظاتك</a></li><li><a class="ul" href="/privacy">سياسة الخصوصية</a></li></ul>
     </div>
     <div>
-      <p class="label">الخدمة</p>
-      <ul><li>توصيل لجميع مناطق المملكة</li><li>الطلب والاستفسار عبر واتساب الفرع</li>${socials.map(([k, v]) => `<li><a class="ul" href="${esc(v)}" target="_blank" rel="noopener">${SOC[k] || k}</a></li>`).join('')}</ul>
+      <p class="label">خدماتنا</p>
+      <ul><li>توصيل لكل المملكة خلال ٤٨ إلى ٧٢ ساعة</li><li>اطلب من واتساب الفرع</li>${socials.map(([k, v]) => `<li><a class="ul" href="${esc(v)}" target="_blank" rel="noopener">${SOC[k] || k}</a></li>`).join('')}</ul>
     </div>
   </div>
   <div class="ftr-word" aria-hidden="true">${LOGO_H}</div>

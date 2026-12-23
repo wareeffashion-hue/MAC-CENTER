@@ -42,7 +42,7 @@ export function plusPage({ site, branches, settings, values = {}, errors = {}, r
     ['ضمان ماك للسعر', `إذا انخفض سعر قطعة اشتريتها خلال ${AR(st.price.days)} أيام نضيف الفرق لرصيدك.`],
     ['المقاس والهدية', `استبدال المقاس خلال ${AR(st.sizeDays)} يومًا، وإيصال هدية بلا سعر يستبدله من تهديه خلال ${AR(st.giftDays)} يومًا.`],
   ];
-  const body = `${pageHead({ crumbs: [['/plus', 'MAC+‎']], title: 'MAC+‎<br>عربة واحدة، كل الأقسام', lead: 'عضوية ماك سنتر المجانية برقم جوالك: وفّر أكثر كلما نوّعت مشترياتك في الزيارة نفسها.', kind: 'mall' })}
+  const body = `${pageHead({ crumbs: [['/plus', 'MAC+‎']], title: 'MAC+‎<br>عربة واحدة، كل الأقسام', lead: 'عضوية مجانية برقم جوالك: كل ما نوّعت مشترياتك في نفس الزيارة، وفّرت أكثر.', kind: 'mall' })}
   <section class="plus-lines">
     <div class="plus-lines-copy"><p class="label">خطوط العربة</p><h2>نوّع عربتك<br>يرتفع خصمك</h2><p>العربة في شعار ماك سنتر تجري وخلفها خطوط. عندنا كل خط قسم أضفته لفاتورتك.</p></div>
     <div class="plus-lines-viz">${CART('plus-cart')}${tierLines(st.tiers)}</div>
@@ -155,7 +155,7 @@ export function occasionPage({ site, branches, looks, filters, sections }) {
       </div>
     </article>`;
   };
-  const body = `${pageHead({ crumbs: [['/occasion', 'عندك مناسبة؟']], title: 'عندك مناسبة؟', lead: 'اختر المناسبة ولمن تتسوق وميزانيتك، ونرتب لك إطلالة كاملة من أقسام ماك سنتر تحجزها وتجربها في الفرع.' })}
+  const body = `${pageHead({ crumbs: [['/occasion', 'عندك مناسبة؟']], title: 'عندك مناسبة؟', lead: 'اختر المناسبة ولمين تتسوق وميزانيتك، ونجهّز لك إطلالة كاملة من أقسام ماك سنتر تحجزها وتجرّبها في الفرع.' })}
   <section class="occ-wiz">
     <form class="occ-form" method="get" action="/occasion">
       <fieldset><legend>المناسبة</legend>${seg('o', { '': 'الكل', ...OCCASIONS }, filters.occasion || '')}</fieldset>
