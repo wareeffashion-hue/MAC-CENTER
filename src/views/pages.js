@@ -78,42 +78,35 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   const aboutWords = String(site.about || '').split(/\s+/).filter(Boolean);
 
   // «ستايل حياة»: صورة بطل استوديو بالزمردي، وكلمة ضخمة رفيعة تمر فوقها، والعربة خط ذهبي يصعد المنحنى
+  // «مشوار واحد.. لكل العيلة»: الوعد أولًا، ثم شريط ماك سنتر يكشف ثلاث لقطات ويستقر خطًا ذهبيًا عند الأقسام
+  const SHOTS = [
+    { d: '/img/art/shot-1.webp', m: '/img/art/dept-family-fashion.webp', k: 'العيلة', t: 'لبس يومك.. لكل العيلة' },
+    { d: '/img/art/shot-2.webp', m: '/img/art/dept-occasion-dresses.webp', k: 'المناسبة', t: 'إطلالتك الجاية تبدأ هنا' },
+    { d: '/img/art/shot-3.webp', m: '/img/art/dept-toys.webp', k: 'المشوار أوسع', t: 'من مفرش البيت.. لشنطة المدرسة' },
+  ];
   const hero = `
-<section class="hero art-hero" id="main-hero" aria-labelledby="hero-title" data-hero data-art-hero>
-  <picture class="ah-img" aria-hidden="true">
-    <source media="(max-width: 760px)" srcset="/img/art/hero-m.webp">
-    <img src="/img/art/hero-d-1400.webp" srcset="/img/art/hero-d-1400.webp 1400w, /img/art/hero-d.webp 2400w" sizes="100vw" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
-  </picture>
-  <div class="ah-veil" aria-hidden="true"></div>
-  <div class="ah-meta" aria-hidden="true">
-    <span><small>من</small>المدينة المنورة</span>
-    <span><small>تحت سقف واحد</small>${AR(sections.length)} أقسام · ${AR(branches.length)} فروع</span>
-    <span><small>التوصيل لكل المملكة</small>خلال ٤٨ إلى ٧٢ ساعة</span>
-  </div>
-  <h1 id="hero-title" class="ah-title">
-    <span class="sr">ماك سنتر: </span>
-    <span class="ah-word" data-ah-word>ستـــايل</span>
-    <span class="ah-sel"><span>حياة</span><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i><i aria-hidden="true"></i></span>
-  </h1>
-  <div class="ah-copy">
-    <p class="ah-k">${esc(site.heroTitle || 'ستايل العيلة كلها.. في مكان واحد')}</p>
-    <p class="ah-lead">${esc(site.heroText || '')}</p>
-    <div class="hero-ctas">
-      <a class="btn btn-gold" href="/subscribe"><span>وصّلني العروض</span><i aria-hidden="true"></i></a>
-      ${linkArrow('#branches', 'شوف الفروع')}
+<section class="ed" id="main-hero" aria-labelledby="hero-title" data-hero data-ed>
+  <div class="ed-head">
+    <h1 id="hero-title" class="ed-title">ستايل العيلة كلها<span>.. في مكان واحد</span></h1>
+    <p class="ed-sub">ماك سنتر<b aria-hidden="true"></b>المدينة المنورة</p>
+    <div class="ed-ctas">
+      <a class="btn btn-gold" href="#branches"><span>اختر فرعك</span><i aria-hidden="true"></i></a>
+      ${linkArrow('#departments', 'استكشف الأقسام')}
     </div>
   </div>
-  <div class="ah-glass" aria-hidden="true">
-    <div><b>${AR(sections.length)}</b><span>أقسام للعيلة</span></div>
-    <div><b>${AR(branches.length)}</b><span>فروع في المدينة</span></div>
-    <div><b>٢٤</b><span>دفعة مع تابي وتمارا</span></div>
+  <div class="ed-run" data-ed-run>
+    <div class="ed-pin">
+      <div class="ed-band" data-ed-band>
+        <div class="ed-track" data-ed-track>
+          ${SHOTS.map((x, i) => `<figure class="ed-shot" data-ed-shot>
+            <picture><source media="(max-width: 760px)" srcset="${x.m}"><img src="${x.d}" alt="" width="2000" height="1125" ${i ? 'loading="lazy"' : 'fetchpriority="high"'} decoding="async"></picture>
+            <figcaption><small>${AR_NUM(i + 1)} · ${x.k}</small>${x.t}</figcaption>
+          </figure>`).join('')}
+        </div>
+      </div>
+      <div class="ed-line" aria-hidden="true"><i data-ed-fill></i></div>
+    </div>
   </div>
-  <svg class="ah-ride" viewBox="0 0 1440 300" preserveAspectRatio="none" aria-hidden="true">
-    <defs><linearGradient id="ah-trail" x1="0" x2="1"><stop offset="0" stop-color="#FFBA1D" stop-opacity="0"/><stop offset="1" stop-color="#FFBA1D"/></linearGradient></defs>
-    <path class="ah-curve" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-curve/>
-    <path class="ah-trail" d="M-20 292 C 360 292, 820 262, 1460 236" data-ah-trail/>
-  </svg>
-  <svg class="ah-cart" viewBox="380 870 450 300" aria-hidden="true" data-ah-cart><path d="${CART_LINE}"/><circle cx="633.8" cy="1125.7" r="22.2"/><circle cx="704.5" cy="1125.7" r="22.2"/><path d="M405.9 967h72M428 1022h72M414 1076h76"/></svg>
 </section>`;
 
   const about = `
@@ -231,9 +224,9 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   return layout({
     path: '/', site, branches, jsonLd, intro: { autoplay: false, sections },
     // «رحلة العربة»: مسار بين كل قسمين تؤدي عليه العربة حركة مختلفة مع التمرير
-    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + about + departments + offersHtml
-      + branchesHtml + servicesHtml + reviewsHtml + faqHtml + contactDialog(branches),
-    bodyClass: 'home art',
+    body: (occasionActive(occasionPreview) ? occasionHero() : '') + hero + departments + branchesHtml + servicesHtml
+      + offersHtml + reviewsHtml + faqHtml + contactDialog(branches),
+    bodyClass: 'home art ed-on',
   });
 }
 
@@ -248,7 +241,7 @@ function sectionSheet(s, branches) {
       <p class="label">اسأل الفرع</p>
       <ul class="sheet-list">
         ${branches.filter((b) => s.branchIds.includes(b.id)).map((b) => `<li><span><b>${esc(b.name)}</b>${status(b)}</span>
-          <a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b, { section: s })))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب</span><i aria-hidden="true"></i></a></li>`).join('')}
+          <span class="sheet-acts"><a class="link-arrow" href="${esc(waLink(b.whatsapp, inquiryText(b, { section: s })))}" target="_blank" rel="noopener" data-track="whatsapp_click" data-branch="${b.id}"><span>واتساب الفرع</span><i aria-hidden="true"></i></a>${b.maps_url ? `<a class="link-arrow" href="${esc(b.maps_url)}" target="_blank" rel="noopener" data-track="directions_click" data-branch="${b.id}"><span>الاتجاهات</span><i aria-hidden="true"></i></a>` : ''}</span></li>`).join('')}
       </ul>
     </div>
   </dialog>`;
