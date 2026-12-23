@@ -469,6 +469,47 @@
     adCards.forEach((c) => io.observe(c));
   } else adCards.forEach((c) => c.classList.add('in'));
 
+
+  // ——— «مشوار واحد»: الشريط يتسع، يمر على ثلاث لقطات، ثم ينطوي خطًا ذهبيًا عند الأقسام ———
+  const ed = document.querySelector('[data-ed]');
+  if (ed) {
+    const run = ed.querySelector('[data-ed-run]'), band = ed.querySelector('[data-ed-band]'), track = ed.querySelector('[data-ed-track]');
+    const shots = [...ed.querySelectorAll('[data-ed-shot]')], fill = ed.querySelector('[data-ed-fill]');
+    const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const cl = (v) => Math.max(0, Math.min(1, v)), seg = (p, a, b) => cl((p - a) / (b - a));
+    const ease = (t) => t < .5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2;
+    const q = new URLSearchParams(location.search).get('ed');
+    if (still) document.documentElement.classList.add('ed-static');
+    else {
+      let pend = false;
+      const draw = () => {
+        pend = false;
+        const r = run.getBoundingClientRect(), top0 = parseFloat(getComputedStyle(band.parentElement).top) || 92;
+        const ph = innerHeight - top0 - 8;
+        const p = q != null ? +q : cl((top0 - r.top) / (r.height - 4));
+        const h0 = Math.max(160, innerHeight - (run.getBoundingClientRect().top + scrollY) - 28);
+        const full = ph - 4;
+        // 0–.1 يتسع، .1–.86 يمر على اللقطات، .86–1 ينطوي إلى خط
+        const grow = ease(seg(p, 0, .1)), fold = ease(seg(p, .86, 1));
+        band.style.height = (h0 + (full - h0) * grow) * (1 - fold) + 'px';
+        const pass = Math.min(2.999, seg(p, .1, .86) * 3);   // ثلاث محطات متساوية
+        const i = Math.floor(pass), f = pass - i;
+        const slide = i < 2 ? ease(seg(f, .64, 1)) : 0;
+        const pos = i + slide;
+        track.style.setProperty('--tx', (pos * 100 / 3) + '%');
+        shots.forEach((s, k) => {
+          const own = k === i ? f : k < i ? 1 : 0;
+          s.style.setProperty('--z', (1.4 - .32 * ease(cl(own / .64))).toFixed(3));
+          const show = k === i && grow > .92 && fold < .1 ? cl((f - .12) * 6) * (1 - (i < 2 ? cl((f - .58) * 10) : cl((f - .9) * 10))) : 0;
+          s.style.setProperty('--co', show.toFixed(2));
+        });
+        fill.style.setProperty('--lf', cl(p * 1.02).toFixed(3));
+      };
+      const ask = () => { if (!pend) { pend = true; requestAnimationFrame(draw); } };
+      addEventListener('scroll', ask, { passive: true }); addEventListener('resize', ask); draw();
+    }
+  }
+
   // ——— اللوحات الجانبية ———
   function openSheet(d, opener) {
     if (!d || d.open) return;
