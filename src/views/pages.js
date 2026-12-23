@@ -86,6 +86,7 @@ export function homePage({ site, branches, sections, offers, faqs, reviews, intr
   ];
   const hero = `
 <section class="ed" id="main-hero" aria-labelledby="hero-title" data-hero data-ed>
+  <div class="ed-bg" aria-hidden="true" data-ed-bg></div>
   <div class="ed-head">
     <h1 id="hero-title" class="ed-title">ستايل العيلة كلها<span>.. في مكان واحد</span></h1>
     <p class="ed-sub">ماك سنتر<b aria-hidden="true"></b>المدينة المنورة</p>

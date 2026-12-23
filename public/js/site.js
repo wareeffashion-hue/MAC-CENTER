@@ -489,17 +489,17 @@
         const p = q != null ? +q : cl((top0 - r.top) / (r.height - 4));
         const h0 = Math.max(160, innerHeight - (run.getBoundingClientRect().top + scrollY) - 28);
         const full = ph - 4;
-        // 0–.16 يتسع، .16–.82 يمر على اللقطات، .82–1 ينطوي إلى خط
-        const grow = ease(seg(p, 0, .16)), fold = ease(seg(p, .84, 1));
+        // 0–.1 يتسع، .1–.86 يمر على اللقطات، .86–1 ينطوي إلى خط
+        const grow = ease(seg(p, 0, .1)), fold = ease(seg(p, .86, 1));
         band.style.height = (h0 + (full - h0) * grow) * (1 - fold) + 'px';
-        const pass = Math.min(2.999, seg(p, .16, .84) * 3);   // ثلاث محطات متساوية
+        const pass = Math.min(2.999, seg(p, .1, .86) * 3);   // ثلاث محطات متساوية
         const i = Math.floor(pass), f = pass - i;
         const slide = i < 2 ? ease(seg(f, .64, 1)) : 0;
         const pos = i + slide;
         track.style.setProperty('--tx', (pos * 100 / 3) + '%');
         shots.forEach((s, k) => {
           const own = k === i ? f : k < i ? 1 : 0;
-          s.style.setProperty('--z', (1.4 - .4 * ease(cl(own / .64))).toFixed(3));
+          s.style.setProperty('--z', (1.4 - .32 * ease(cl(own / .64))).toFixed(3));
           const show = k === i && grow > .92 && fold < .1 ? cl((f - .12) * 6) * (1 - (i < 2 ? cl((f - .58) * 10) : cl((f - .9) * 10))) : 0;
           s.style.setProperty('--co', show.toFixed(2));
         });
