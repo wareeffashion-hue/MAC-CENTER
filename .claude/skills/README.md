@@ -7,8 +7,6 @@
 |---|---|---|---|
 | 1 | UI UX Pro Max (+ brand, design, design-system, banner-design, slides, ui-styling) | `ui-ux-pro-max`, `uupm-*` | nextlevelbuilder/ui-ux-pro-max-skill |
 | 2 | Taste Skill (+ taste-copywriting) | `taste-skill`, `taste-copywriting` | Leonxlnx/taste-skill |
-| 3 | Archify | `archify` | tt-a1i/archify |
-| 4 | Diagram Design | `diagram-design` | cathrynlavery/diagram-design |
 | 5 | Hallmark | `hallmark` | Nutlope/hallmark |
 | 6 | AI Website Cloner | `clone-website` | JCodesMore/ai-website-cloner-template |
 | 7 | Frontend Slides | `frontend-slides` | zarazhangrui/frontend-slides |
@@ -18,3 +16,5 @@
 | + | Stop Slop | `stop-slop` | hardikpandya/stop-slop — قواعده للإنجليزية |
 
 ملاحظات: هوية ماك سنتر وقواعدها في ذاكرة المشروع تتقدم على أي مهارة هنا. مهارة استنساخ المواقع تُستخدم لمواقعنا أو كمرجع بنية فقط، لا لنسخ هوية جهة أخرى.
+
+أُزيلت Archify وDiagram Design قبل الدمج (للمخططات، وحجمهما كبير). موجودتان في النسخة الكاملة بملفات المشروع.
